@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Loader history</title>
+<style>
+@font-face{font-family:Puvi;src:url("../elyx/resources/fonts/ZohoPuvi-Regular.ttf");font-weight:400}
+@font-face{font-family:Puvi;src:url("../elyx/resources/fonts/ZohoPuvi-Semibold.ttf");font-weight:600}
+:root{--ink:#14161A;--ink-2:#3B4048;--mute:#6B717B;--hair:rgb(20 22 26/.09);--out:cubic-bezier(.16,1,.3,1)}
+*{box-sizing:border-box;margin:0}
+body{font:400 14px/1.5 Puvi,system-ui,sans-serif;color:var(--ink);background:#E9E7E3}
+.panel{position:relative;width:1160px;height:640px;margin:0 auto 24px;overflow:hidden;background:#FBFAF8}
+body.one{background:#FBFAF8} body.one .panel{margin:0}
+.tag{position:absolute;left:22px;top:18px;z-index:9;font:12px ui-monospace,Menlo,monospace;color:var(--mute)}.tag b{color:var(--ink)}
+.center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px}
+.dotgrid{background-image:radial-gradient(circle,#E2DFD8 1px,transparent 1.3px);background-size:20px 20px}
+.wait{display:flex;align-items:center;gap:10px;height:36px;padding:0 16px 0 12px;border-radius:999px;background:#fff;box-shadow:0 0 0 1px var(--hair),0 8px 20px -10px rgb(20 22 26/.25);font-size:13px;color:var(--ink-2)}
+.wait b{font-weight:500}
+.orb{display:flex;gap:4px}.orb i{width:6px;height:6px;border-radius:50%;background:#E4572E;animation:orb 1.1s ease-in-out infinite}
+.orb i:nth-child(2){animation-delay:.15s;background:#EC7A4F}.orb i:nth-child(3){animation-delay:.3s;background:#F2A07A}
+@keyframes orb{0%,100%{transform:translateY(0);opacity:.5}40%{transform:translateY(-5px);opacity:1}}
+/* A · the first spinner */
+.spin{width:30px;height:30px;border-radius:50%;border:2px solid #E1E3E6;border-top-color:#9AA0A8;animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(1turn)}}
+.sp-t{color:#9AA0A8;font-size:13px;margin-top:-14px}
+/* B · blueprint */
+.bp{position:relative;width:600px;height:340px}.bp svg{width:100%;height:100%;overflow:visible}
+.bp rect,.bp .mt{fill:rgb(255 255 255/.55);stroke:#CFCBC3;stroke-width:1.4;stroke-dasharray:6 6;animation:ants 1.6s linear infinite}
+.bp .mt{fill:none;stroke-dasharray:none;stroke:#DCD8D0;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;animation:none}
+.bp .ln{fill:#ECE9E3;stroke:none}
+@keyframes ants{to{stroke-dashoffset:-24}}
+.bp.st2 :is(.g1,.g2) rect:not(.ln){fill:#F1EEE8;stroke:#E4572E;stroke-dasharray:none}
+.scan{position:absolute;left:-16px;right:-16px;top:150px;height:70px;background:linear-gradient(180deg,transparent,rgb(228 87 46/.07) 70%,rgb(228 87 46/.45) 99%,transparent)}
+/* C · rings */
+.rings{position:relative;width:250px;height:250px}.rings svg{position:relative;width:100%;height:100%;transform:rotate(-90deg)}
+.glow{position:absolute;inset:30px;border-radius:50%;background:radial-gradient(closest-side,rgb(240 100 46/.22),rgb(240 100 46/.06) 60%,transparent);filter:blur(10px)}
+.rings .tr{fill:none;stroke:#EDEAE4;stroke-width:9}
+.rg{fill:none;stroke-width:9;stroke-linecap:round;stroke:currentColor;filter:drop-shadow(0 0 4px color-mix(in srgb,currentColor 55%,transparent))}
+.r1{color:#E42527;stroke-dasharray:100 0}.r2{color:#EC4F2C;stroke-dasharray:100 0}.r3{color:#F2772F;stroke-dasharray:16 100;transform:rotate(120deg);transform-origin:110px 110px}.r4{color:#F4A04A;stroke-dasharray:16 100;transform:rotate(230deg);transform-origin:110px 110px}
+.pct{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.pct b{font-size:34px;font-weight:600;letter-spacing:-.03em;line-height:1}.pct small{margin-top:4px;font:11px ui-monospace,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+/* E · current skeleton (copied from the live page) */
+.blank{position:absolute;inset:0;transition:opacity .5s}
+.blank.off{opacity:0}
+.skel{position:absolute;inset:0;padding:0 36px}
+.skel .b{display:block;position:relative;overflow:hidden;border-radius:8px;background:#ECEAE5;opacity:.5;transition:opacity .6s,background .6s}
+/* one shimmer band sweeping across the whole page */
+.skel .b::after{content:"";position:absolute;top:0;bottom:0;left:0;width:1160px;
+  background:linear-gradient(100deg,transparent 0%,transparent 40%,rgb(255 255 255/.85) 50%,transparent 60%,transparent 100%);
+  transform:translateX(calc(-1160px + var(--off,0px)));animation:sweep 1.9s cubic-bezier(.4,0,.2,1) infinite}
+@keyframes sweep{to{transform:translateX(calc(1160px + var(--off,0px)))}}
+/* blocks rise in, top to bottom, each time a deploy starts */
+.blank.in .skel .b{animation:skin .7s var(--out) both;animation-delay:var(--dl,0s)}
+@keyframes skin{from{opacity:0;transform:translateY(10px) scale(.98)}}
+/* each section firms up when its deploy step is done */
+.blank[data-st="1"] .g1 .b,.blank[data-st="2"] :is(.g1,.g2) .b,.blank[data-st="3"] :is(.g1,.g2) .b,.blank[data-st="3"] .b.g3,.blank[data-st="4"] .b{opacity:1;background:#E5E2DC}
+.sk-nav{height:62px;display:flex;align-items:center;gap:22px;border-bottom:1px solid rgb(42 37 32/.06)}
+.sk-nav span{flex:1}
+.b.logo{width:120px;height:18px}.b.ln{width:58px;height:10px}.b.dot{width:22px;height:22px;border-radius:50%}.b.pill{width:84px;height:34px;border-radius:999px}
+.sk-hero{display:grid;grid-template-columns:1fr 580px;gap:36px;height:350px;margin-top:10px}
+.sk-copy{display:flex;flex-direction:column;justify-content:center;gap:12px}
+.b.sm{width:170px;height:10px}.b.hd{width:86%;height:40px;border-radius:10px}.b.hd.s2{width:64%}
+.b.p{width:80%;height:11px;margin-top:6px}.b.p.s2{width:58%;margin-top:0}
+.sk-btns{display:flex;gap:10px;margin-top:14px}.b.btn{width:160px;height:40px;border-radius:999px}.b.btn.gh{width:110px;background:transparent!important;box-shadow:inset 0 0 0 1.5px #E2DFD9}
+.b.img{border-radius:18px;display:grid!important;place-items:center;color:#D2CEC6}
+.b.img svg{width:56px;height:56px;position:relative;z-index:1}
+.sk-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:24px}
+.sk-card{display:flex;flex-direction:column;gap:8px}
+.b.pi{height:124px;border-radius:12px}.b.t{width:70%;height:11px}.b.t.s2{width:40%}
+.pillwrap{position:absolute;inset:0;z-index:3;display:flex;align-items:center;justify-content:center}.pillwrap .wait{background:rgb(255 255 255/.9)}
+.bare .tag{display:none}.bare body,.bare body.one{background:#FBFAF8}
+</style></head><body>
+
+<section class="panel" data-v="a"><p class="tag"><b>A</b> · First version: plain spinner</p>
+  <div class="center"><i class="spin"></i><span class="sp-t">Waiting for the first deploy</span></div></section>
+
+<section class="panel dotgrid" data-v="b"><p class="tag"><b>B</b> · Blueprint wireframe: dashed layout fills in with the deploy</p>
+  <div class="center"><div class="bp st2"><svg viewBox="-4 -4 648 366">
+    <g class="g1"><rect x="0" y="0" width="640" height="30" rx="8"/></g>
+    <g class="g2"><rect x="0" y="60" width="250" height="24" rx="6"/><rect x="0" y="92" width="196" height="24" rx="6"/><rect class="ln" x="0" y="130" width="280" height="9" rx="4.5"/><rect class="ln" x="0" y="147" width="236" height="9" rx="4.5"/><rect x="0" y="176" width="112" height="30" rx="15"/></g>
+    <g class="g3"><rect x="326" y="52" width="314" height="188" rx="14"/><path class="mt" d="M370 210l60-64 44 44 34-30 70 50"/><circle class="mt" cx="560" cy="100" r="14"/></g>
+    <g class="g4"><rect x="0" y="262" width="145" height="74" rx="10"/><rect class="ln" x="0" y="346" width="96" height="8" rx="4"/><rect x="165" y="262" width="145" height="74" rx="10"/><rect class="ln" x="165" y="346" width="96" height="8" rx="4"/><rect x="330" y="262" width="145" height="74" rx="10"/><rect class="ln" x="330" y="346" width="96" height="8" rx="4"/><rect x="495" y="262" width="145" height="74" rx="10"/><rect class="ln" x="495" y="346" width="96" height="8" rx="4"/></g></svg><i class="scan"></i></div>
+  <div class="wait"><span class="orb"><i></i><i></i><i></i></span><b>Building 32 pages…</b></div></div></section>
+
+<section class="panel dotgrid" data-v="c"><p class="tag"><b>C</b> · Deploy rings: each step closes a ring</p>
+  <div class="center"><div class="rings"><i class="glow"></i><svg viewBox="0 0 220 220"><circle class="tr" cx="110" cy="110" r="98"/><circle class="rg r1" cx="110" cy="110" r="98" pathLength="100"/><circle class="tr" cx="110" cy="110" r="80"/><circle class="rg r2" cx="110" cy="110" r="80" pathLength="100"/><circle class="tr" cx="110" cy="110" r="62"/><circle class="rg r3" cx="110" cy="110" r="62" pathLength="100"/><circle class="tr" cx="110" cy="110" r="44"/><circle class="rg r4" cx="110" cy="110" r="44" pathLength="100"/></svg><div class="pct"><b>40%</b><small>deploying</small></div></div>
+  <div class="wait"><span class="orb"><i></i><i></i><i></i></span><b>Building 32 pages…</b></div></div></section>
+
+<section class="panel" data-v="e"><p class="tag"><b>E</b> · Current: skeleton of the store with a shimmer sweep</p>
+  <div class="blank in" data-st="2" style="position:absolute;inset:0"><div class="skel" id="skel">
+    <div class="sk-nav g1"><i class="b logo"></i><i class="b ln"></i><i class="b ln"></i><i class="b ln"></i><i class="b ln"></i><span></span><i class="b dot"></i><i class="b pill"></i></div>
+    <div class="sk-hero"><div class="sk-copy g2"><i class="b sm"></i><i class="b hd"></i><i class="b hd s2"></i><i class="b p"></i><i class="b p s2"></i><div class="sk-btns"><i class="b btn"></i><i class="b btn gh"></i></div></div>
+    <i class="b img g3"><svg viewBox="0 0 24 24"><path d="M3 18l5-6 4 4 3-3 6 5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16.5" cy="7.5" r="2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></i></div>
+    <div class="sk-grid g4"><div class="sk-card"><i class="b pi"></i><i class="b t"></i><i class="b t s2"></i></div><div class="sk-card"><i class="b pi"></i><i class="b t"></i><i class="b t s2"></i></div><div class="sk-card"><i class="b pi"></i><i class="b t"></i><i class="b t s2"></i></div><div class="sk-card"><i class="b pi"></i><i class="b t"></i><i class="b t s2"></i></div></div></div>
+    </div><div class="pillwrap"><div class="wait"><span class="orb"><i></i><i></i><i></i></span><b>Building 32 pages…</b></div></div></section>
+
+<script>if (new URLSearchParams(location.search).has("bare")) document.documentElement.classList.add("bare");
+
+const v = new URLSearchParams(location.search).get('v');
+if (v) { document.body.classList.add('one'); document.querySelectorAll('.panel').forEach((p) => { if (p.dataset.v !== v) p.remove(); }); }
+const skel = document.getElementById('skel');
+if (skel) requestAnimationFrame(() => skel.querySelectorAll('.b').forEach((b) => {
+  let x = 0, y = 0; for (let e = b; e && e !== skel; e = e.offsetParent) { x += e.offsetLeft; y += e.offsetTop; }
+  b.style.setProperty('--dl', (y / 900 + x / 4000).toFixed(3) + 's'); b.style.setProperty('--off', (-x) + 'px');
+}));
+</script>
+</body></html>
