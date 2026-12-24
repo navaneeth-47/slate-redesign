@@ -1,0 +1,530 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Slate Light · Moodboards</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Inter+Tight:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Sora:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Moodboard page: neutral gallery chrome; each board renders in its own direction. */
+:root {
+  --bg: #f6f6f4; --paper: #fff; --ink: #121212; --muted: #6a6a66; --line: #e4e4df;
+  --sans: "Inter", system-ui, sans-serif; --mono: "JetBrains Mono", ui-monospace, monospace;
+  --ease: cubic-bezier(.4,0,.2,1); --spring: cubic-bezier(.34,1.45,.64,1);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+.wrap { max-width: 1240px; margin: 0 auto; padding-inline: max(20px, env(safe-area-inset-left)) max(20px, env(safe-area-inset-right)); }
+header.top { padding: 64px 0 28px; }
+.kicker { font: 500 12px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+h1 { font: 600 clamp(36px, 5vw, 60px)/1.05 "Inter Tight", var(--sans); letter-spacing: -.03em; margin: 14px 0 16px; text-wrap: balance; }
+.intro { max-width: 64ch; color: var(--muted); font-size: 17px; margin: 0; }
+.picker { position: sticky; top: 0; z-index: 20; background: rgba(246,246,244,.85); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+.picker .wrap { display: flex; gap: 8px; align-items: center; height: 60px; overflow-x: auto; }
+.picker a { text-decoration: none; display: inline-flex; align-items: center; gap: 10px; padding: 8px 14px; border-radius: 99px; font-size: 14px; color: var(--muted); border: 1px solid transparent; white-space: nowrap; transition: all .35s var(--ease); }
+.picker a b { font: 500 11px var(--mono); width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; background: #ebebe6; color: var(--ink); }
+.picker a:hover, .picker a.on { color: var(--ink); border-color: var(--line); background: #fff; }
+.picker .note { margin-left: auto; font-size: 13px; color: var(--muted); white-space: nowrap; }
+
+section.board { padding: 72px 0 24px; scroll-margin-top: 60px; }
+.board-head { display: grid; grid-template-columns: auto 1fr; gap: 28px; align-items: end; margin-bottom: 28px; }
+.letter { font: 600 120px/0.8 "Inter Tight", var(--sans); letter-spacing: -.05em; color: transparent; -webkit-text-stroke: 1.5px #bdbdb6; }
+.board-head h2 { margin: 0 0 6px; font: 600 40px/1.05 "Inter Tight", var(--sans); letter-spacing: -.025em; }
+.board-head p { margin: 0; color: var(--muted); max-width: 70ch; }
+.grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 14px; }
+.tile { background: var(--paper); border: 1px solid var(--line); border-radius: 18px; padding: 20px; min-width: 0; position: relative; overflow: hidden; }
+.tile .lab { font: 500 11px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; display: flex; justify-content: space-between; gap: 10px; }
+.span-8 { grid-column: span 8; } .span-4 { grid-column: span 4; } .span-6 { grid-column: span 6; } .span-3 { grid-column: span 3; } .span-12 { grid-column: span 12; } .span-5 { grid-column: span 5; } .span-7 { grid-column: span 7; }
+.hero-prev { padding: 0; min-height: 460px; }
+.swatches { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.sw { border-radius: 12px; height: 74px; padding: 8px 10px; display: flex; flex-direction: column; justify-content: flex-end; font: 500 10.5px/1.3 var(--mono); border: 1px solid rgba(0,0,0,.06); }
+.type-big { font-size: 54px; line-height: 1; letter-spacing: -.03em; margin: 6px 0 12px; }
+.type-meta { font: 12px/1.5 var(--mono); color: var(--muted); }
+ul.refs { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+ul.refs li { display: grid; grid-template-columns: 110px 1fr; gap: 12px; font-size: 14px; padding-bottom: 10px; border-bottom: 1px dashed var(--line); }
+ul.refs li:last-child { border-bottom: 0; padding-bottom: 0; }
+ul.refs a { font-weight: 500; text-underline-offset: 3px; }
+ul.refs span { color: var(--muted); }
+ul.principles { margin: 0; padding: 0; list-style: none; display: grid; gap: 12px; font-size: 14.5px; }
+ul.principles li { display: grid; grid-template-columns: 22px 1fr; gap: 8px; }
+ul.principles li::before { content: "→"; color: var(--muted); }
+.moments { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.moment h4 { margin: 0 0 6px; font-size: 15px; font-weight: 600; }
+.moment p { margin: 0; font-size: 14px; color: var(--muted); }
+.moment .n { font: 500 11px var(--mono); color: var(--muted); display: block; margin-bottom: 8px; }
+.demo-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+footer { padding: 56px 0 80px; color: var(--muted); font-size: 13.5px; }
+footer ul { padding-left: 18px; columns: 2; column-gap: 32px; }
+footer li { break-inside: avoid; margin-bottom: 4px; }
+
+/* ================= A · PORCELAIN ================= */
+.A { --a-bg: #f3f4f6; --a-ink: #0d1117; --a-sub: #5f6672; --a-red: #e42527; --a-sky: #dce8ff; --a-clay: #c9ced6; }
+.A .hero-prev { background: radial-gradient(120% 90% at 70% 30%, #ffffff 0%, #f3f4f6 55%, #e9ecf1 100%); }
+.a-hero { position: absolute; inset: 0; display: grid; grid-template-columns: 1fr 1fr; align-items: center; padding: 40px; gap: 10px; }
+.a-copy h3 { font: 700 46px/1.02 "Inter Tight", sans-serif; letter-spacing: -.035em; margin: 0 0 14px; color: var(--a-ink); }
+.a-copy h3 em { font-style: normal; color: var(--a-sub); }
+.a-copy p { margin: 0 0 22px; color: var(--a-sub); font-size: 15px; max-width: 34ch; }
+.a-btn { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 20px; border-radius: 99px; border: 0; background: var(--a-ink); color: #fff; font: 500 14.5px var(--sans); cursor: pointer; box-shadow: 0 1px 0 rgba(255,255,255,.2) inset, 0 8px 20px -8px rgba(13,17,23,.5); transition: transform .5s var(--spring), box-shadow .35s var(--ease); }
+.a-btn:hover { transform: translateY(-2px) scale(1.03); box-shadow: 0 1px 0 rgba(255,255,255,.2) inset, 0 16px 30px -10px rgba(13,17,23,.55); }
+.a-btn:active { transform: scale(.96); }
+.a-btn.red { background: var(--a-red); box-shadow: 0 8px 20px -8px rgba(228,37,39,.6); }
+.a-btn .dot { width: 6px; height: 6px; border-radius: 50%; background: #4ade80; box-shadow: 0 0 0 3px rgba(74,222,128,.25); }
+.a-stage { height: 100%; min-height: 360px; perspective: 1100px; display: grid; place-items: center; }
+.a-stack { position: relative; width: 250px; height: 300px; transform-style: preserve-3d; transform: rotateX(56deg) rotateZ(-38deg); transition: transform .9s var(--ease); }
+.a-tile {
+  position: absolute; inset: 0; border-radius: 26px; background: linear-gradient(160deg, #ffffff, #eef0f4);
+  box-shadow: 0 1px 0 #fff inset, 0 -1px 0 rgba(0,0,0,.04) inset, 0 30px 50px -20px rgba(30,40,60,.35);
+  transform-style: preserve-3d; padding: 18px; display: flex; flex-direction: column; gap: 10px;
+  transition: transform .9s var(--spring);
+}
+.a-tile::after { content: ""; position: absolute; inset: 0; border-radius: inherit; transform: translateZ(-14px); background: #d9dde4; box-shadow: 0 40px 60px -20px rgba(30,40,60,.35); }
+.a-tile .row { height: 10px; border-radius: 6px; background: #e6e9ef; }
+.a-tile .chip { align-self: flex-start; font: 500 10px var(--mono); padding: 4px 8px; border-radius: 99px; background: #fff; box-shadow: 0 2px 6px rgba(0,0,0,.08); color: var(--a-ink); }
+.a-tile.t1 { transform: translateZ(0); }
+.a-tile.t2 { transform: translateZ(40px); }
+.a-tile.t3 { transform: translateZ(80px); }
+.a-tile.t3 .chip { background: var(--a-ink); color: #fff; }
+.a-tile.t3 .blk { flex: 1; border-radius: 14px; background: linear-gradient(135deg, #ffd9d9, #dce8ff 60%, #e9fff2); }
+.A .hero-prev:hover .a-tile.t2 { transform: translateZ(70px); }
+.A .hero-prev:hover .a-tile.t3 { transform: translateZ(140px); }
+.a-float { animation: afloat 6s ease-in-out infinite; }
+@keyframes afloat { 50% { translate: 0 -10px; } }
+.a-shadow { position: absolute; width: 260px; height: 60px; border-radius: 50%; background: radial-gradient(closest-side, rgba(30,40,60,.25), transparent); bottom: 18%; left: 50%; translate: -50% 0; filter: blur(6px); animation: ashadow 6s ease-in-out infinite; }
+@keyframes ashadow { 50% { transform: scale(.88); opacity: .7; } }
+.a-tilt { width: 100%; height: 150px; border-radius: 20px; background: linear-gradient(160deg, #fff, #eef0f4); box-shadow: 0 1px 0 #fff inset, 0 20px 40px -20px rgba(30,40,60,.35); display: grid; place-items: center; transform-style: preserve-3d; transition: transform .4s var(--ease); font: 600 20px "Inter Tight"; letter-spacing: -.02em; color: var(--a-ink); }
+.a-tilt span { transform: translateZ(30px); display: block; }
+.a-clay-icon { width: 64px; height: 64px; border-radius: 20px; background: linear-gradient(160deg, #fff, #e8ebf0); box-shadow: 0 1px 0 #fff inset, 0 10px 20px -8px rgba(30,40,60,.35); display: grid; place-items: center; transition: transform .5s var(--spring); }
+.a-clay-icon:hover { transform: translateY(-6px) rotate(-6deg); }
+.a-clay-icon svg { width: 28px; height: 28px; }
+.a-toggle { width: 54px; height: 30px; border-radius: 99px; background: #e3e6ec; box-shadow: inset 0 2px 4px rgba(0,0,0,.08); position: relative; cursor: pointer; border: 0; transition: background .35s; }
+.a-toggle::after { content: ""; position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 50%; background: #fff; box-shadow: 0 2px 6px rgba(0,0,0,.2); transition: transform .5s var(--spring); }
+.a-toggle[aria-pressed="true"] { background: var(--a-red); }
+.a-toggle[aria-pressed="true"]::after { transform: translateX(24px); }
+
+/* ================= B · BLUEPRINT ================= */
+.B { --b-paper: #fafaf8; --b-grid: #e8e8e2; --b-ink: #111; --b-gr: #5c5c58; --b-or: #ff5a1f; --b-cy: #0095b6; }
+.B .tile { border-radius: 4px; border-color: #dcdcd5; }
+.B .board-head h2, .B .type-big { font-family: "IBM Plex Sans", sans-serif; }
+.B .hero-prev { background-color: var(--b-paper); background-image: linear-gradient(var(--b-grid) 1px, transparent 1px), linear-gradient(90deg, var(--b-grid) 1px, transparent 1px), linear-gradient(#f0f0ea 1px, transparent 1px), linear-gradient(90deg, #f0f0ea 1px, transparent 1px); background-size: 80px 80px, 80px 80px, 16px 16px, 16px 16px; cursor: crosshair; }
+.b-hero { position: absolute; inset: 0; display: grid; grid-template-columns: .9fr 1.1fr; align-items: center; padding: 40px; }
+.b-sheet { position: absolute; left: 16px; top: 14px; right: 16px; display: flex; justify-content: space-between; font: 500 10.5px var(--mono); letter-spacing: .1em; color: var(--b-gr); text-transform: uppercase; }
+.b-copy h3 { font: 600 44px/1.02 "IBM Plex Sans", sans-serif; letter-spacing: -.03em; margin: 0 0 14px; color: var(--b-ink); }
+.b-copy h3 span { color: var(--b-or); }
+.b-copy p { margin: 0 0 22px; color: var(--b-gr); font: 15px/1.55 "IBM Plex Sans", sans-serif; max-width: 34ch; }
+.b-btn { display: inline-flex; align-items: center; gap: 10px; height: 42px; padding: 0 16px; border: 1px solid var(--b-ink); background: var(--b-ink); color: #fff; font: 500 13px "IBM Plex Mono", monospace; letter-spacing: .02em; cursor: pointer; position: relative; transition: background .25s, color .25s; }
+.b-btn::before, .b-btn::after { content: ""; position: absolute; width: 6px; height: 6px; border: 1px solid var(--b-or); transition: all .35s var(--ease); }
+.b-btn::before { left: -5px; top: -5px; border-right: 0; border-bottom: 0; }
+.b-btn::after { right: -5px; bottom: -5px; border-left: 0; border-top: 0; }
+.b-btn:hover { background: var(--b-or); border-color: var(--b-or); }
+.b-btn:hover::before { left: -9px; top: -9px; } .b-btn:hover::after { right: -9px; bottom: -9px; }
+.b-btn.ghost { background: transparent; color: var(--b-ink); }
+.b-btn.ghost:hover { background: var(--b-ink); color: #fff; border-color: var(--b-ink); }
+.b-svg { width: 100%; height: auto; overflow: visible; }
+.b-svg .ln { fill: none; stroke: var(--b-ink); stroke-width: 1.2; stroke-linejoin: round; }
+.b-svg .ln-f { fill: #fff; stroke: var(--b-ink); stroke-width: 1.2; stroke-linejoin: round; }
+.b-svg .draw { stroke-dasharray: var(--len); stroke-dashoffset: var(--len); animation: bdraw 7s var(--ease) infinite; }
+@keyframes bdraw { 0% { stroke-dashoffset: var(--len); } 35%, 85% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: calc(var(--len) * -1); } }
+.b-svg .acc { stroke: var(--b-or); }
+.b-svg .call { font: 500 10px "IBM Plex Mono", monospace; fill: var(--b-ink); letter-spacing: .06em; }
+.b-svg .call-s { font: 400 9px "IBM Plex Mono", monospace; fill: var(--b-gr); }
+.b-svg .lead { stroke: var(--b-gr); stroke-width: .8; stroke-dasharray: 2 3; fill: none; }
+.b-svg .pulse { fill: var(--b-or); }
+.b-cross { position: absolute; pointer-events: none; inset: 0; opacity: 0; transition: opacity .25s; }
+.B .hero-prev:hover .b-cross { opacity: 1; }
+.b-cross .h, .b-cross .v { position: absolute; background: var(--b-or); opacity: .55; }
+.b-cross .h { left: 0; right: 0; height: 1px; } .b-cross .v { top: 0; bottom: 0; width: 1px; }
+.b-cross .rd { position: absolute; font: 500 10px var(--mono); color: var(--b-or); background: var(--b-paper); padding: 2px 5px; border: 1px solid var(--b-or); }
+.b-dim { display: flex; align-items: center; gap: 8px; font: 500 11px var(--mono); color: var(--b-gr); }
+.b-dim i { flex: 1; height: 1px; background: var(--b-gr); position: relative; }
+.b-dim i::before, .b-dim i::after { content: ""; position: absolute; top: -4px; width: 1px; height: 9px; background: var(--b-gr); }
+.b-dim i::before { left: 0; } .b-dim i::after { right: 0; }
+.b-counter { font: 500 48px/1 "IBM Plex Mono", monospace; letter-spacing: -.02em; color: var(--b-ink); }
+.b-counter small { font-size: 14px; color: var(--b-or); margin-left: 6px; }
+.b-check { display: flex; align-items: center; gap: 10px; font: 13px "IBM Plex Mono", monospace; cursor: pointer; user-select: none; }
+.b-check span { width: 16px; height: 16px; border: 1px solid var(--b-ink); display: grid; place-items: center; }
+.b-check span::after { content: ""; width: 8px; height: 8px; background: var(--b-or); transform: scale(0); transition: transform .3s var(--spring); }
+.b-check.on span::after { transform: scale(1); }
+
+/* ================= C · PRISM ================= */
+.C { --c-ink: #0b0c10; --c-sub: #5d6270; --c-frost: #f2f4f8; --c-cy: #22c3d6; --c-sun: #ffd84a; --c-fl: #ff4646; --c-vi: #8b7cff; }
+.C .tile { border-radius: 24px; }
+.C .board-head h2, .C .type-big { font-family: "Sora", sans-serif; }
+.C .hero-prev { background: #fff; }
+.c-aura { position: absolute; inset: -20%; background: conic-gradient(from var(--ang, 0deg) at 65% 50%, rgba(125,244,255,.0), rgba(125,244,255,.45), rgba(255,216,74,.4), rgba(255,70,70,.35), rgba(139,124,255,.35), rgba(125,244,255,.0) 70%); filter: blur(60px); animation: caura 14s linear infinite; opacity: .8; }
+@property --ang { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+@keyframes caura { to { --ang: 360deg; } }
+.c-hero { position: absolute; inset: 0; display: grid; grid-template-columns: 1fr 1fr; align-items: center; padding: 40px; }
+.c-copy { position: relative; z-index: 2; }
+.c-copy h3 { font: 600 46px/1.02 "Sora", sans-serif; letter-spacing: -.04em; margin: 0 0 14px; color: var(--c-ink); }
+.c-copy h3 .shine { background: linear-gradient(100deg, var(--c-ink) 30%, #22c3d6 45%, #ffb703 52%, #ff4646 60%, var(--c-ink) 75%); background-size: 250% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: cshine 6s var(--ease) infinite; }
+@keyframes cshine { 0% { background-position: 100% 0; } 60%, 100% { background-position: 0 0; } }
+.c-copy p { margin: 0 0 22px; color: var(--c-sub); font-size: 15px; max-width: 34ch; }
+.c-btn { position: relative; display: inline-flex; align-items: center; gap: 8px; height: 46px; padding: 0 22px; border-radius: 14px; border: 0; background: var(--c-ink); color: #fff; font: 500 14.5px "Sora", sans-serif; cursor: pointer; isolation: isolate; transition: transform .4s var(--spring); }
+.c-btn::before { content: ""; position: absolute; inset: -2px; border-radius: 16px; z-index: -1; background: conic-gradient(from var(--ang, 0deg), #7df4ff, #ffd84a, #ff4646, #8b7cff, #7df4ff); animation: caura 4s linear infinite; opacity: 0; transition: opacity .35s; filter: blur(.5px); }
+.c-btn:hover::before { opacity: 1; }
+.c-btn:hover { transform: translateY(-2px); }
+.c-btn.glass { background: rgba(255,255,255,.55); color: var(--c-ink); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: 0 0 0 1px rgba(11,12,16,.08) inset, 0 10px 30px -12px rgba(11,12,16,.25); }
+.c-stage { position: relative; height: 100%; min-height: 360px; perspective: 1000px; display: grid; place-items: center; }
+.c-glass { position: relative; width: 220px; height: 280px; transform-style: preserve-3d; animation: cspin 12s var(--ease) infinite; }
+@keyframes cspin { 0%, 100% { transform: rotateY(-28deg) rotateX(10deg); } 50% { transform: rotateY(28deg) rotateX(-6deg); } }
+.c-pane { position: absolute; inset: 0; border-radius: 28px; background: linear-gradient(140deg, rgba(255,255,255,.7), rgba(255,255,255,.15)); border: 1px solid rgba(255,255,255,.9); box-shadow: 0 0 0 1px rgba(11,12,16,.06), 0 30px 60px -20px rgba(11,12,16,.25); backdrop-filter: blur(14px) saturate(140%); -webkit-backdrop-filter: blur(14px) saturate(140%); }
+.c-pane.p1 { transform: translateZ(-50px) scale(.92); opacity: .7; }
+.c-pane.p2 { transform: translateZ(0); }
+.c-pane.p3 { transform: translateZ(50px) scale(1.04); display: flex; flex-direction: column; justify-content: flex-end; padding: 18px; gap: 8px; }
+.c-pane.p3 .bar { height: 8px; border-radius: 6px; background: rgba(11,12,16,.1); }
+.c-pane.p3 .url { font: 500 10.5px var(--mono); color: var(--c-ink); background: rgba(255,255,255,.8); border-radius: 8px; padding: 6px 8px; display: flex; align-items: center; gap: 6px; }
+.c-pane.p3 .url i { width: 6px; height: 6px; border-radius: 50%; background: #22c55e; }
+.c-beam { position: absolute; inset: 0; pointer-events: none; z-index: 1; }
+.c-spec { height: 140px; border-radius: 18px; background: linear-gradient(90deg, #7df4ff, #ffd84a, #ff4646, #8b7cff); position: relative; overflow: hidden; }
+.c-spec::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(90deg, rgba(255,255,255,.0) 0 14px, rgba(255,255,255,.35) 14px 15px); mix-blend-mode: overlay; }
+.c-glass-card { height: 150px; border-radius: 22px; position: relative; overflow: hidden; background: conic-gradient(from 200deg at 30% 40%, #7df4ff55, #ffd84a55, #ff464655, #8b7cff55, #7df4ff55); }
+.c-glass-card .g { position: absolute; inset: 18px; border-radius: 16px; background: rgba(255,255,255,.55); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border: 1px solid rgba(255,255,255,.9); display: grid; place-items: center; font: 600 18px "Sora"; letter-spacing: -.02em; transition: transform .4s var(--ease); }
+.c-glass-card:hover .g { transform: scale(1.03); }
+.c-orb { width: 120px; height: 120px; border-radius: 50%; margin: 0 auto; background: radial-gradient(circle at 35% 30%, #fff 0 12%, transparent 30%), conic-gradient(from 0deg, #7df4ff, #ffd84a, #ff4646, #8b7cff, #7df4ff); filter: saturate(1.1); box-shadow: 0 20px 40px -10px rgba(139,124,255,.5), inset -10px -14px 30px rgba(11,12,16,.2); animation: corb 8s linear infinite; }
+@keyframes corb { to { filter: hue-rotate(360deg) saturate(1.1); } }
+
+/* responsive */
+@media (max-width: 980px) {
+  .span-8, .span-4, .span-6, .span-3, .span-5, .span-7 { grid-column: span 12; }
+  .a-hero, .b-hero, .c-hero { grid-template-columns: 1fr; position: relative; padding: 28px; }
+  .hero-prev { min-height: 0; }
+  .moments { grid-template-columns: 1fr; }
+  .letter { font-size: 80px; }
+  footer ul { columns: 1; }
+}
+@media (max-width: 560px) {
+  .a-copy h3, .b-copy h3, .c-copy h3 { font-size: 34px; }
+  .board-head { grid-template-columns: 1fr; gap: 8px; }
+  .board-head h2 { font-size: 30px; }
+  .picker .note { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+
+<header class="top wrap">
+  <div class="kicker">Catalyst Slate · Light edition · Design directions</div>
+  <h1>Three moodboards for the light-mode Slate page</h1>
+  <p class="intro">Same content as the Catalyst version, three very different looks. Each board has a live hero sample, palette, type, a 3D motif, microinteractions you can try, the signature scroll moments, and the references it borrows from. Hover the samples. Pick one, or mix parts.</p>
+</header>
+
+<nav class="picker" aria-label="Moodboards">
+  <div class="wrap">
+    <a href="#A"><b>A</b>Porcelain</a>
+    <a href="#B"><b>B</b>Blueprint</a>
+    <a href="#C"><b>C</b>Prism</a>
+    <a href="dribbble.html" style="margin-left:auto"><b>↗</b>Dribbble boards</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+<!-- ================= A ================= -->
+<section class="board A" id="A">
+  <div class="board-head">
+    <div class="letter">A</div>
+    <div>
+      <h2>Porcelain · soft spatial</h2>
+      <p>Cool white surfaces, soft clay-like 3D objects and gentle physics. Deployments are physical tiles you can almost pick up: they float, stack and fan out as you scroll. Calm, premium and friendly, close to an Apple product page.</p>
+    </div>
+  </div>
+  <div class="grid">
+    <div class="tile hero-prev span-12" id="a-hero">
+      <div class="a-hero">
+        <div class="a-copy">
+          <h3>Ship your frontend.<br><em>The back end is already here.</em></h3>
+          <p>Push to Git, get a live URL and a preview for every branch. Database, auth and AI in the same project.</p>
+          <div class="demo-row"><button class="a-btn red" type="button">Deploy free</button><button class="a-btn" type="button"><span class="dot"></span>acme.onslate.com</button></div>
+        </div>
+        <div class="a-stage">
+          <div class="a-shadow"></div>
+          <div class="a-float">
+            <div class="a-stack" id="a-stack">
+              <div class="a-tile t1"><span class="chip">main</span><span class="row" style="width:70%"></span><span class="row" style="width:45%"></span></div>
+              <div class="a-tile t2"><span class="chip">preview · feat/checkout</span><span class="row" style="width:60%"></span><span class="row" style="width:80%"></span></div>
+              <div class="a-tile t3"><span class="chip">production · live</span><span class="blk"></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tile span-4"><div class="lab"><span>Palette</span><span>cool, low chroma</span></div>
+      <div class="swatches">
+        <div class="sw" style="background:#f3f4f6">Porcelain<br>#F3F4F6</div>
+        <div class="sw" style="background:#fff">Paper<br>#FFFFFF</div>
+        <div class="sw" style="background:#0d1117;color:#fff">Ink<br>#0D1117</div>
+        <div class="sw" style="background:#5f6672;color:#fff">Slate<br>#5F6672</div>
+        <div class="sw" style="background:#e42527;color:#fff">Zoho red<br>#E42527</div>
+        <div class="sw" style="background:linear-gradient(135deg,#ffd9d9,#dce8ff 60%,#e9fff2)">Soft light<br>gradient</div>
+      </div>
+    </div>
+    <div class="tile span-4"><div class="lab"><span>Type</span><span>Inter Tight + Inter</span></div>
+      <div class="type-big" style="font-family:'Inter Tight';font-weight:700;letter-spacing:-.04em">Aa Ship it.</div>
+      <div class="type-meta">Display: Inter Tight 700, −4% tracking<br>Body: Inter 400/500, 17px<br>Big, tight, centred headlines; grey second line</div>
+    </div>
+    <div class="tile span-4"><div class="lab"><span>Microinteractions</span><span>try them</span></div>
+      <div class="demo-row" style="margin-bottom:14px">
+        <div class="a-clay-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#0d1117" stroke-width="1.6"><circle cx="6" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="8" r="2"/><path d="M6 7v10M18 10c0 4-6 3-12 7"/></svg></div>
+        <div class="a-clay-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#0d1117" stroke-width="1.6"><rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="M3.5 9.5h17M9.5 9.5V19"/></svg></div>
+        <button class="a-toggle" type="button" aria-pressed="true" aria-label="Toggle" onclick="this.setAttribute('aria-pressed', this.getAttribute('aria-pressed')!=='true')"></button>
+      </div>
+      <div class="a-tilt" id="a-tilt"><span>Tilt me</span></div>
+    </div>
+
+    <div class="tile span-7"><div class="lab"><span>Signature scroll moments</span></div>
+      <div class="moments">
+        <div class="moment"><span class="n">01 · Hero → workflow</span><h4>The stack fans out</h4><p>The three hero tiles lift apart as you scroll and settle into the three deploy steps.</p></div>
+        <div class="moment"><span class="n">02 · Features</span><h4>Clay icons drop in</h4><p>Each feature arrives as a soft 3D object that lands with a small bounce and casts a shadow.</p></div>
+        <div class="moment"><span class="n">03 · Regions</span><h4>A porcelain globe</h4><p>A matte 3D globe turns with scroll; region pins rise out of it like map markers.</p></div>
+      </div>
+    </div>
+    <div class="tile span-5"><div class="lab"><span>Motion rules</span></div>
+      <ul class="principles"><li>Spring physics on everything you touch, about 5% overshoot</li><li>Objects float slowly; nothing moves faster than a hand would</li><li>Real soft shadows that react to height</li><li>Cursor tilts 3D objects by up to 8°</li></ul>
+    </div>
+    <div class="tile span-12"><div class="lab"><span>References</span><span>what we borrow</span></div>
+      <ul class="refs">
+        <li><a href="https://www.apple.com/">Apple</a><span>Scroll-pinned product moments and generous white space</span></li>
+        <li><a href="https://www.framer.com/">Framer</a><span>Spring-based microinteractions and buttons that feel physical</span></li>
+        <li><a href="https://clerk.com/">Clerk</a><span>Crisp white canvas, centred headline, an agent prompt pill right under it</span></li>
+        <li><a href="https://spline.design/">Spline</a><span>Soft, matte 3D objects that run in the browser</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ================= B ================= -->
+<section class="board B" id="B">
+  <div class="board-head">
+    <div class="letter">B</div>
+    <div>
+      <h2>Blueprint · technical drawing</h2>
+      <p>The page reads like an engineering sheet. Fine grid paper, black ink, one signal orange. Wireframe isometric drawings of your app draw themselves line by line as you scroll, with callouts, dimension marks and a crosshair cursor. Precise and very developer, like Linear meets Teenage Engineering.</p>
+    </div>
+  </div>
+  <div class="grid">
+    <div class="tile hero-prev span-12" id="b-hero">
+      <div class="b-sheet"><span>Sheet 01 / Slate</span><span id="b-coord">x 000 · y 000</span><span>Rev. 2026.12</span></div>
+      <div class="b-hero">
+        <div class="b-copy">
+          <h3>Ship your frontend.<br>The back end is <span>already here.</span></h3>
+          <p>Push to Git, get a live URL and a preview for every branch. Database, auth and AI in the same project.</p>
+          <div class="demo-row"><button class="b-btn" type="button">Deploy free →</button><button class="b-btn ghost" type="button">$ catalyst deploy slate</button></div>
+        </div>
+        <svg class="b-svg" viewBox="-250 -150 700 360" id="b-svg" aria-hidden="true"></svg>
+      </div>
+      <div class="b-cross" id="b-cross"><span class="h"></span><span class="v"></span><span class="rd"></span></div>
+    </div>
+
+    <div class="tile span-4"><div class="lab"><span>Palette</span><span>ink + one signal</span></div>
+      <div class="swatches">
+        <div class="sw" style="background:#fafaf8">Drafting<br>#FAFAF8</div>
+        <div class="sw" style="background:#e8e8e2">Grid<br>#E8E8E2</div>
+        <div class="sw" style="background:#111;color:#fff">Ink<br>#111111</div>
+        <div class="sw" style="background:#5c5c58;color:#fff">Graphite<br>#5C5C58</div>
+        <div class="sw" style="background:#ff5a1f;color:#fff">Signal<br>#FF5A1F</div>
+        <div class="sw" style="background:#0095b6;color:#fff">Trace<br>#0095B6</div>
+      </div>
+    </div>
+    <div class="tile span-4"><div class="lab"><span>Type</span><span>IBM Plex Sans + Mono</span></div>
+      <div class="type-big" style="font-weight:600">Aa <span style="font-family:'IBM Plex Mono';font-size:.7em;color:#ff5a1f">01</span></div>
+      <div class="type-meta">Display: IBM Plex Sans 600, −3%<br>Labels: IBM Plex Mono, uppercase, +10%<br>Section numbers like drawing sheets</div>
+    </div>
+    <div class="tile span-4"><div class="lab"><span>Microinteractions</span><span>try them</span></div>
+      <div class="b-counter" id="b-counter">0<small>ms</small></div>
+      <div class="b-dim" style="margin:12px 0 16px"><i></i><span>build → live</span><i></i></div>
+      <div class="demo-row"><div class="b-check on" onclick="this.classList.toggle('on')"><span></span>Deploy on push</div><div class="b-check" onclick="this.classList.toggle('on')"><span></span>Edge cache</div></div>
+    </div>
+
+    <div class="tile span-7"><div class="lab"><span>Signature scroll moments</span></div>
+      <div class="moments">
+        <div class="moment"><span class="n">01 · Hero</span><h4>The drawing assembles</h4><p>Your app's architecture is plotted line by line, tied to scroll position, then light runs along the wires.</p></div>
+        <div class="moment"><span class="n">02 · Workflow</span><h4>Sheets turn</h4><p>Each section is a numbered sheet. The three deploy steps slide across like pages of a spec.</p></div>
+        <div class="moment"><span class="n">03 · Regions</span><h4>A plotted map</h4><p>A dotted world map with latitude and longitude lines; arcs are drawn to the selected data center.</p></div>
+      </div>
+    </div>
+    <div class="tile span-5"><div class="lab"><span>Motion rules</span></div>
+      <ul class="principles"><li>Lines draw on, never fade in</li><li>Linear and exact timing; numbers tick up like a readout</li><li>Crosshair cursor with live coordinates over diagrams</li><li>Wireframes rotate in true isometric, snapping at 90°</li></ul>
+    </div>
+    <div class="tile span-12"><div class="lab"><span>References</span><span>what we borrow</span></div>
+      <ul class="refs">
+        <li><a href="https://linear.app/">Linear</a><span>Precise type, tight timing, restrained motion</span></li>
+        <li><a href="https://vercel.com/">Vercel</a><span>Grid lines as structure and geometric diagrams</span></li>
+        <li><a href="https://teenage.engineering/">Teenage Engineering</a><span>Industrial labels, part numbers and a technical voice</span></li>
+        <li><a href="https://upstash.com/">Upstash</a><span>White canvas with a single vivid accent for a developer brand</span></li>
+        <li><a href="https://nothing.tech/">Nothing</a><span>Dot-matrix details and monospaced annotations</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ================= C ================= -->
+<section class="board C" id="C">
+  <div class="board-head">
+    <div class="letter">C</div>
+    <div>
+      <h2>Prism · chromatic glass</h2>
+      <p>Catalyst's brand idea is that light is the only colour. In light mode, white light passes through glass and splits into Catalyst's cyan, yellow and red. Frosted 3D glass panels, slowly rotating iridescent auras and headlines that catch the light. Expressive and memorable, close to Stripe and Raycast.</p>
+    </div>
+  </div>
+  <div class="grid">
+    <div class="tile hero-prev span-12" id="c-hero" style="border-radius:24px">
+      <div class="c-aura"></div>
+      <div class="c-hero">
+        <div class="c-copy">
+          <h3>Ship your frontend.<br>The back end is <span class="shine">already here.</span></h3>
+          <p>Push to Git, get a live URL and a preview for every branch. Database, auth and AI in the same project.</p>
+          <div class="demo-row"><button class="c-btn" type="button">Deploy free</button><button class="c-btn glass" type="button">Read the docs</button></div>
+        </div>
+        <div class="c-stage">
+          <svg class="c-beam" viewBox="0 0 400 360" preserveAspectRatio="none" aria-hidden="true">
+            <defs><linearGradient id="beamW" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#0b0c10" stop-opacity=".25"/></linearGradient></defs>
+            <path d="M0 200 L170 180" stroke="url(#beamW)" stroke-width="2" fill="none"/>
+            <path d="M230 172 L400 110" stroke="#22c3d6" stroke-width="3" opacity=".7"/><path d="M230 178 L400 160" stroke="#ffd84a" stroke-width="3" opacity=".8"/><path d="M230 184 L400 214" stroke="#ff4646" stroke-width="3" opacity=".6"/><path d="M230 190 L400 262" stroke="#8b7cff" stroke-width="3" opacity=".5"/>
+          </svg>
+          <div class="c-glass" id="c-glass">
+            <div class="c-pane p1"></div><div class="c-pane p2"></div>
+            <div class="c-pane p3"><span class="bar" style="width:60%"></span><span class="bar" style="width:40%"></span><span class="url"><i></i>acme.onslate.com</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tile span-4"><div class="lab"><span>Palette</span><span>white light, split</span></div>
+      <div class="swatches">
+        <div class="sw" style="background:#fff">White<br>#FFFFFF</div>
+        <div class="sw" style="background:#f2f4f8">Frost<br>#F2F4F8</div>
+        <div class="sw" style="background:#0b0c10;color:#fff">Ink<br>#0B0C10</div>
+        <div class="sw" style="background:#7df4ff">Cyan<br>#7DF4FF</div>
+        <div class="sw" style="background:#ffd84a">Sun<br>#FFD84A</div>
+        <div class="sw" style="background:#ff4646;color:#fff">Flare<br>#FF4646</div>
+      </div>
+    </div>
+    <div class="tile span-4"><div class="lab"><span>Type</span><span>Sora + Inter</span></div>
+      <div class="type-big" style="font-family:'Sora';font-weight:600;letter-spacing:-.05em">Aa <span style="background:linear-gradient(90deg,#22c3d6,#ffb703,#ff4646);-webkit-background-clip:text;background-clip:text;color:transparent">light</span></div>
+      <div class="type-meta">Display: Sora 600, −5% tracking<br>Body: Inter 400/500<br>One phrase per section catches the light</div>
+    </div>
+    <div class="tile span-4"><div class="lab"><span>Microinteractions</span><span>try them</span></div>
+      <div class="c-glass-card"><div class="g">Hover the glass</div></div>
+    </div>
+
+    <div class="tile span-7"><div class="lab"><span>Signature scroll moments</span></div>
+      <div class="moments">
+        <div class="moment"><span class="n">01 · Hero</span><h4>The beam splits</h4><p>Scrolling turns the glass slab; the white beam refracts into cyan, yellow and red rays that point at each section.</p></div>
+        <div class="moment"><span class="n">02 · Full stack</span><h4>Services in glass</h4><p>Each Catalyst service is a frosted glass tile; the selected one fills with coloured light.</p></div>
+        <div class="moment"><span class="n">03 · Regions</span><h4>A glass globe</h4><p>An iridescent orb turns with scroll; the selected region lights up with refracted arcs.</p></div>
+      </div>
+    </div>
+    <div class="tile span-5"><div class="lab"><span>Motion rules</span><div class="c-orb" style="width:28px;height:28px;margin:0"></div></div>
+      <ul class="principles"><li>Colour only ever appears as light passing through glass</li><li>Slow ambient rotation; fast motion only on hover</li><li>Frosted panels blur what moves behind them</li><li>Gradient border chases around buttons on hover</li></ul>
+    </div>
+    <div class="tile span-12"><div class="lab"><span>References</span><span>what we borrow</span></div>
+      <ul class="refs">
+        <li><a href="https://stripe.com/">Stripe</a><span>A chromatic gradient wave on a white page, with tight typography</span></li>
+        <li><a href="https://www.raycast.com/">Raycast</a><span>Glossy 3D glass objects and confident product shots</span></li>
+        <li><a href="https://attio.com/">Attio</a><span>Soft light gradients and vertical light lines on white</span></li>
+        <li><a href="https://www.apple.com/apple-vision-pro/">Apple Vision Pro</a><span>Frosted glass materials and depth</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="wrap">
+  <div class="kicker" style="margin-bottom:10px">Research sources</div>
+  <ul>
+    <li><a href="https://www.saasframe.io/blog/10-saas-landing-page-trends-for-2026-with-real-examples">SaaSFrame · SaaS landing page trends 2026</a></li>
+    <li><a href="https://store.muz.li/articles/landing-page-design-trends-2026">Muzli · Landing page design trends 2026</a></li>
+    <li><a href="https://www.webstacks.com/blog/saas-3d-designs-illustrations-graphics">Webstacks · 3D in SaaS design</a></li>
+    <li><a href="https://www.lapa.ninja/category/isometric">Lapa Ninja · Isometric landing pages</a></li>
+    <li><a href="https://styles.refero.design/style/e050061c-346d-44cc-92ba-6b22beb4a91f">Refero · Upstash style reference</a></li>
+    <li><a href="https://clay.global/blog/web-design-guide/web-design-trends">Clay · Web design trends 2026</a></li>
+    <li><a href="https://line25.com/articles/web-design-trends-2026/">Line25 · Web design trends 2026</a></li>
+    <li><a href="https://www.framer.com/blog/best-saas-websites/">Framer · Best SaaS websites</a></li>
+  </ul>
+</footer>
+
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = (s) => document.querySelector(s);
+
+  // picker highlight
+  const links = [...document.querySelectorAll('.picker a')];
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) links.forEach((l) => l.classList.toggle('on', l.getAttribute('href') === '#' + e.target.id)); }), { rootMargin: '-40% 0px -55% 0px' });
+  document.querySelectorAll('section.board').forEach((s) => io.observe(s));
+
+  // A · cursor tilt on the porcelain stack and tilt card
+  const tilt = (area, el, base, amt) => {
+    area.addEventListener('pointermove', (e) => {
+      const r = area.getBoundingClientRect();
+      const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+      el.style.transform = base(x * amt, y * amt);
+    });
+    area.addEventListener('pointerleave', () => { el.style.transform = base(0, 0); });
+  };
+  if (!reduce) {
+    tilt($('#a-hero'), $('#a-stack'), (x, y) => `rotateX(${56 - y}deg) rotateZ(${-38 + x}deg)`, 14);
+    tilt($('#a-tilt'), $('#a-tilt'), (x, y) => `perspective(600px) rotateX(${-y}deg) rotateY(${x}deg)`, 16);
+  }
+
+  // B · isometric wireframe that draws itself
+  const C = Math.cos(Math.PI / 6), S = .5;
+  const P = (x, y, z = 0) => [(x - y) * C, (x + y) * S - z];
+  const pts = (a) => a.map((p) => P(...p).map((n) => n.toFixed(1)).join(',')).join(' ');
+  const box = (x, y, w, d, h, cls = '') => {
+    const t = [[x, y, h], [x + w, y, h], [x + w, y + d, h], [x, y + d, h]];
+    const l = [[x, y + d, h], [x + w, y + d, h], [x + w, y + d, 0], [x, y + d, 0]];
+    const r = [[x + w, y, h], [x + w, y + d, h], [x + w, y + d, 0], [x + w, y, 0]];
+    return [l, r, t].map((f) => `<polygon class="ln-f draw ${cls}" points="${pts(f)}"/>`).join('');
+  };
+  const line = (a, cls = '') => `<path class="ln draw ${cls}" d="M${a.map((p) => P(...p).map((n) => n.toFixed(1)).join(',')).join(' L')}"/>`;
+  const call = (x, y, z, t, s, dx, dy) => { const [px, py] = P(x, y, z); return `<path class="lead" d="M${px.toFixed(1)},${py.toFixed(1)} l${dx},${dy} h${dx > 0 ? 40 : -40}"/><text class="call" x="${(px + dx + (dx > 0 ? 44 : -44)).toFixed(1)}" y="${(py + dy + 3).toFixed(1)}" text-anchor="${dx > 0 ? 'start' : 'end'}">${t}</text><text class="call-s" x="${(px + dx + (dx > 0 ? 44 : -44)).toFixed(1)}" y="${(py + dy + 15).toFixed(1)}" text-anchor="${dx > 0 ? 'start' : 'end'}">${s}</text>`; };
+  const bsvg = $('#b-svg');
+  bsvg.innerHTML =
+    line([[-150, 50, 0], [0, 50, 0]]) + line([[170, 15, 0], [240, 15, 0]], 'acc') + line([[170, 115, 0], [240, 115, 0]], 'acc') + line([[75, 0, 0], [75, -110, 0]], 'acc') +
+    box(40, -180, 70, 70, 16) + box(0, 0, 170, 130, 20) + box(240, -40, 70, 70, 16) + box(240, 100, 70, 70, 16) +
+    `<g>${[[20, 30], [60, 30], [100, 30]].map(([u, v]) => { const [a, b] = P(u, v, 20); return `<circle cx="${a.toFixed(1)}" cy="${b.toFixed(1)}" r="2" fill="#111"/>`; }).join('')}</g>` +
+    call(85, 0, 20, 'A1 · FRONTEND', 'acme.onslate.com', -30, -40) + call(310, -40, 16, 'B2 · FUNCTIONS', '/server/orders', 20, -20) +
+    call(310, 170, 0, 'B3 · DATA STORE', 'Orders', 20, 10) + call(110, -180, 16, 'B1 · STRATUS', 'receipts/', 20, -16) +
+    (reduce ? '' : ['M' + P(170, 15).join(',') + ' L' + P(240, 15).join(','), 'M' + P(170, 115).join(',') + ' L' + P(240, 115).join(','), 'M' + P(75, 0).join(',') + ' L' + P(75, -110).join(',')].map((d, i) => `<circle class="pulse" r="3"><animateMotion dur="2.4s" begin="${2.6 + i * .5}s" repeatCount="indefinite" path="${d}"/></circle>`).join(''));
+  bsvg.querySelectorAll('.draw').forEach((el, i) => { const len = el.getTotalLength ? el.getTotalLength() : 400; el.style.setProperty('--len', Math.ceil(len)); el.style.animationDelay = `${i * 0.08}s`; });
+
+  // B · crosshair with coordinates
+  const bh = $('#b-hero'), cross = $('#b-cross'), coord = $('#b-coord');
+  bh.addEventListener('pointermove', (e) => {
+    const r = bh.getBoundingClientRect(); const x = e.clientX - r.left, y = e.clientY - r.top;
+    cross.querySelector('.h').style.top = y + 'px'; cross.querySelector('.v').style.left = x + 'px';
+    const rd = cross.querySelector('.rd'); rd.style.left = (x + 10) + 'px'; rd.style.top = (y + 10) + 'px';
+    const t = `x ${String(Math.round(x)).padStart(3, '0')} · y ${String(Math.round(y)).padStart(3, '0')}`;
+    rd.textContent = t; coord.textContent = t;
+  });
+
+  // B · readout counter
+  const ctr = $('#b-counter');
+  new IntersectionObserver(([e], o) => {
+    if (!e.isIntersecting) return; o.disconnect();
+    const end = 38412, t0 = performance.now();
+    const tick = (n) => { const p = Math.min(1, (n - t0) / 1600); ctr.firstChild.textContent = Math.round(end * p).toLocaleString('en-US'); if (p < 1) requestAnimationFrame(tick); };
+    reduce ? (ctr.firstChild.textContent = '38,412') : requestAnimationFrame(tick);
+  }).observe(ctr);
+
+  // C · glass follows cursor slightly
+  if (!reduce) {
+    const ch = $('#c-hero'), g = $('#c-glass');
+    ch.addEventListener('pointermove', (e) => {
+      const r = ch.getBoundingClientRect(); const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+      g.style.animation = 'none'; g.style.transform = `rotateY(${x * 50}deg) rotateX(${-y * 30}deg)`;
+    });
+    ch.addEventListener('pointerleave', () => { g.style.transform = ''; g.style.animation = ''; });
+  }
+})();
+</script>
+</body>
+</html>

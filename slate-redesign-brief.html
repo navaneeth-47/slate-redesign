@@ -1,0 +1,431 @@
+<title>Slate Redesign Brief</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: research brief. Sticky contents rail on wide screens, one reading column, wide tables scroll in place. */
+:root{
+  --bg:#F6F7F9; --surface:#FFFFFF; --ink:#141821; --muted:#5A6272; --line:#E1E4EA;
+  --accent:#2347C5; --accent-soft:#E8EDFB; --good:#1F7A4D; --good-soft:#E4F3EB; --warn:#9A5B00; --warn-soft:#FBF0DC; --bad:#B3261E; --bad-soft:#FBE7E5;
+  --display:"Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+  --body:"Inter", -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mono:"JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#0F1218; --surface:#171B23; --ink:#E7EAF0; --muted:#9AA2B2; --line:#2A303B;
+  --accent:#8EA6FF; --accent-soft:#1E2747; --good:#6FD39E; --good-soft:#15291F; --warn:#F2B860; --warn-soft:#2E2412; --bad:#FF8A80; --bad-soft:#331A18; color-scheme:dark }}
+:root[data-theme="dark"]{
+  --bg:#0F1218; --surface:#171B23; --ink:#E7EAF0; --muted:#9AA2B2; --line:#2A303B;
+  --accent:#8EA6FF; --accent-soft:#1E2747; --good:#6FD39E; --good-soft:#15291F; --warn:#F2B860; --warn-soft:#2E2412; --bad:#FF8A80; --bad-soft:#331A18; color-scheme:dark }
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15.5px;line-height:1.6;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));padding-block:0}
+a{color:var(--accent);text-underline-offset:2px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:3px}
+.wrap{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:200px minmax(0,1fr);gap:56px;padding-block:56px 96px}
+nav.toc{position:sticky;top:calc(env(safe-area-inset-top, 0px) + 32px);align-self:start;font-size:13.5px}
+nav.toc p{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 12px}
+nav.toc ol{list-style:none;margin:0;padding:0;display:grid;gap:8px;border-left:1px solid var(--line)}
+nav.toc a{color:var(--muted);text-decoration:none;display:block;padding-left:14px;margin-left:-1px;border-left:2px solid transparent}
+nav.toc a:hover{color:var(--ink);border-left-color:var(--accent)}
+main{min-width:0}
+header.top{margin-bottom:48px}
+.eyebrow{font-family:var(--mono);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(2rem,4.2vw,3rem);line-height:1.08;letter-spacing:-.02em;margin:10px 0 16px;text-wrap:balance}
+h2{font-family:var(--display);font-weight:600;font-size:1.65rem;letter-spacing:-.01em;line-height:1.2;margin:0 0 6px;text-wrap:balance}
+h3{font-family:var(--display);font-weight:600;font-size:1.1rem;margin:0 0 6px}
+.lede{font-size:1.12rem;color:var(--muted);max-width:64ch;margin:0}
+section{padding-top:56px;margin-top:56px;border-top:1px solid var(--line);scroll-margin-top:24px}
+section > .sub{color:var(--muted);margin:0 0 24px;max-width:66ch}
+p,li{max-width:70ch}
+.meta{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:20px;font-family:var(--mono);font-size:12px;color:var(--muted)}
+
+.verdict{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:24px 26px;margin-top:32px}
+.verdict ul{margin:10px 0 0;padding-left:20px;display:grid;gap:8px}
+
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface);margin:16px 0}
+table{border-collapse:collapse;width:100%;min-width:720px;font-size:14px}
+th,td{text-align:left;vertical-align:top;padding:11px 14px;border-bottom:1px solid var(--line)}
+th{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:500;background:color-mix(in srgb, var(--bg) 60%, var(--surface))}
+tr:last-child td{border-bottom:0}
+td.num{font-variant-numeric:tabular-nums;font-family:var(--mono);font-size:13px;white-space:nowrap}
+tr.us td{background:var(--accent-soft)}
+code,.mono{font-family:var(--mono);font-size:.88em}
+
+.pill{display:inline-block;font-family:var(--mono);font-size:11px;letter-spacing:.03em;padding:2px 8px;border-radius:99px;white-space:nowrap;vertical-align:1px}
+.p-good{background:var(--good-soft);color:var(--good)}
+.p-warn{background:var(--warn-soft);color:var(--warn)}
+.p-bad{background:var(--bad-soft);color:var(--bad)}
+.p-acc{background:var(--accent-soft);color:var(--accent)}
+
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.col h3{display:flex;align-items:center;gap:8px}
+.col ul{padding-left:18px;margin:8px 0 0;display:grid;gap:7px}
+
+.strengths{display:grid;gap:14px;margin-top:8px}
+.strength{display:grid;grid-template-columns:150px minmax(0,1fr);gap:20px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px 22px}
+.strength .tag{font-family:var(--mono);font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.strength .tag b{display:block;font-family:var(--display);font-size:1.6rem;color:var(--ink);letter-spacing:-.01em;text-transform:none;margin-bottom:4px}
+.strength p{margin:4px 0 0}
+.strength .risk{font-size:13.5px;color:var(--muted);margin-top:8px}
+
+/* Proposed page: a vertical schematic of the new page, top to bottom (order matters, so numbered) */
+.schematic{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:10px;counter-reset:s}
+.schematic li{counter-increment:s;display:grid;grid-template-columns:44px minmax(0,1fr);gap:16px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 20px;max-width:none}
+.schematic li::before{content:counter(s, decimal-leading-zero);font-family:var(--mono);font-size:13px;color:var(--accent);padding-top:3px}
+.schematic h3{margin:0}
+.schematic .why{color:var(--muted);font-size:14px;margin:4px 0 0}
+.schematic .copy{font-family:var(--display);font-size:1.05rem;margin:8px 0 0;padding-left:12px;border-left:2px solid var(--accent)}
+.schematic li.hero{border-color:var(--accent)}
+
+.heroes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}
+.heroopt{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px}
+.heroopt .angle{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.heroopt .h{font-family:var(--display);font-weight:700;font-size:1.3rem;line-height:1.2;margin:8px 0;letter-spacing:-.01em}
+.heroopt p{font-size:14px;color:var(--muted);margin:0}
+
+.skills{display:grid;gap:12px;margin-top:12px}
+.skill{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 20px}
+.skill h3{margin:0}
+.skill .by{font-size:13px;color:var(--muted)}
+.skill p{grid-column:1/-1;margin:2px 0 0;font-size:14.5px}
+.skill .pills{display:flex;gap:6px;flex-wrap:wrap;align-items:start;justify-content:end}
+
+.steps{counter-reset:st;list-style:none;padding:0;margin:16px 0 0;display:grid;gap:12px}
+.steps li{counter-increment:st;position:relative;padding-left:40px;max-width:none}
+.steps li::before{content:counter(st);position:absolute;left:0;top:0;width:26px;height:26px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-family:var(--mono);font-size:12.5px;display:grid;place-items:center}
+
+.verify{display:grid;gap:8px;margin-top:12px;padding:0;list-style:none}
+.verify li{background:var(--warn-soft);border-radius:8px;padding:10px 14px;font-size:14.5px;max-width:none}
+.verify b{color:var(--warn)}
+
+.sources{font-size:13.5px;columns:2;column-gap:32px;padding-left:18px}
+.sources li{break-inside:avoid;margin-bottom:4px}
+footer{margin-top:56px;font-size:13px;color:var(--muted)}
+
+@media (max-width: 900px){
+  .wrap{grid-template-columns:minmax(0,1fr);gap:0;padding-block:32px 64px}
+  nav.toc{display:none}
+  .two,.heroes{grid-template-columns:minmax(0,1fr)}
+  .strength{grid-template-columns:minmax(0,1fr);gap:6px}
+  .sources{columns:1}
+}
+@media (prefers-reduced-motion: reduce){ *{scroll-behavior:auto!important} }
+html{scroll-behavior:smooth}
+</style>
+
+<div class="wrap">
+<nav class="toc" aria-label="Contents">
+  <p>Contents</p>
+  <ol>
+    <li><a href="#product">What Slate is</a></li>
+    <li><a href="#audit">Current page audit</a></li>
+    <li><a href="#competitors">Competitors</a></li>
+    <li><a href="#strengths">Where Catalyst wins</a></li>
+    <li><a href="#proposal">Proposed page</a></li>
+    <li><a href="#skills">Design skills</a></li>
+    <li><a href="#plan">How we build it</a></li>
+    <li><a href="#verify">Verify before launch</a></li>
+    <li><a href="#sources">Sources</a></li>
+  </ol>
+</nav>
+
+<main>
+<header class="top">
+  <div class="eyebrow">Research brief · catalyst.zoho.com/slate</div>
+  <h1>Redesigning the Catalyst Slate page</h1>
+  <p class="lede">What Slate is, what the current page does and misses, how seven competitors sell frontend hosting, and the case Slate can make that none of them can.</p>
+  <div class="meta"><span>Researched 22 Dec 2026</span><span>7 competitor sites</span><span>Live page, docs and pricing data</span></div>
+
+  <div class="verdict">
+    <h3>The short version</h3>
+    <ul>
+      <li><b>Slate has a better offer than its page shows.</b> Free bandwidth, no per-seat fees, commercial use on the free tier and a native backend beat Vercel, Netlify and Render on paper. The page states them as four small cards, then spends a quarter of its length on a price calculator that starts at zero.</li>
+      <li><b>The product never appears.</b> There's no console screenshot, no <code>git push</code>, no preview URL, no build log. Every competitor shows the deploy loop as UI.</li>
+      <li><b>Two claims nobody else can make:</b> host in the region your customers' data lives in (US, EU, IN, AU, JP, SA, CA), and build directly on Zoho CRM, Books and other Zoho app data. Neither is on the page today.</li>
+      <li><b>One risk to fix before shouting about pricing:</b> the free build allowance (12 GB-min on a 4 GB build machine) works out to about 3 build minutes a month. Competitors offer 500 or more.</li>
+    </ul>
+  </div>
+</header>
+
+<section id="product">
+  <div class="eyebrow">01 · Product</div>
+  <h2>What Slate is</h2>
+  <p class="sub">Slate is Catalyst's Git-based frontend hosting. It replaces the older Web Client Hosting and sits on top of a full Catalyst backend in the same project.</p>
+
+  <div class="two">
+    <div class="col">
+      <h3>Slate itself</h3>
+      <ul>
+        <li><b>Deploy from</b> GitHub, GitLab or Bitbucket (auto-deploy on push), a zip upload, starter templates, or the Catalyst CLI.</li>
+        <li><b>Frameworks:</b> Next.js (SSR and ISR), React, Vue, Nuxt, Angular, Svelte, Astro, SolidJS, Preact, Vite, static HTML, and Zoho's own Slyte.</li>
+        <li><b>Preview URL</b> for every deployment, branch and PR. Rollback, deploy logs and history.</li>
+        <li><b>Custom domain</b> with free auto-renewing SSL (one per app), encrypted env vars per environment, edge caching on by default.</li>
+        <li>Served from regional domains: <code>onslate.com</code>, <code>.eu</code>, <code>.in</code>, <code>.au</code>, <code>.ca</code>.</li>
+      </ul>
+    </div>
+    <div class="col">
+      <h3>The platform behind it</h3>
+      <ul>
+        <li>Catalyst calls itself "the agent-ready, full-stack cloud": agent skills, an MCP server, Claude and Codex plugins, separate dev and prod environments, and audit trails.</li>
+        <li><b>Backend:</b> Functions, AppSail (PaaS and Docker), Data Store (SQL), NoSQL, Cache, Auth, Stratus (object storage), Job Scheduling, Signals (events), Pipelines.</li>
+        <li><b>AI:</b> QuickML (AutoML, RAG, LLM serving) and Zia (OCR, vision, text). SmartBrowz for headless browsers and PDFs.</li>
+        <li><b>Pricing:</b> $5 of free credit every month with no card. A $250 six-month trial. Subscription plans from $10 to $100.</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3 style="margin-top:28px">Slate free tier and rates</h3>
+  <div class="tbl"><table>
+    <thead><tr><th>Item</th><th>Free each month</th><th>Beyond free</th><th>Note</th></tr></thead>
+    <tbody>
+      <tr><td>Bandwidth</td><td class="num">Unlimited</td><td class="num">$0</td><td><span class="pill p-good">Headline strength</span></td></tr>
+      <tr><td>Collaborators</td><td class="num">Unlimited</td><td class="num">$0</td><td><span class="pill p-good">Headline strength</span></td></tr>
+      <tr><td>Build (2 vCPU / 4 GB)</td><td class="num">12 GB-min</td><td class="num">$0.01 / GB-min</td><td><span class="pill p-bad">About 3 build minutes</span></td></tr>
+      <tr><td>CDN storage</td><td class="num">500 MB</td><td class="num">$0.10 / GB</td><td></td></tr>
+      <tr><td>Function invocations</td><td class="num">25,000 GB-s</td><td class="num">$0.00016 / GB-s</td><td></td></tr>
+      <tr><td>CDN and origin requests</td><td class="num">300,000</td><td class="num">$4 / million</td><td></td></tr>
+      <tr><td>ISR reads / writes</td><td class="num">100k / 50k</td><td class="num">$0.30 / $3 per million</td><td>Next.js only</td></tr>
+      <tr><td>Project minimum</td><td class="num">—</td><td class="num">$5 / project</td><td>Only once free limits are exceeded on pay-as-you-go. Shown as ₹300 to India visitors.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="audit">
+  <div class="eyebrow">02 · As-is</div>
+  <h2>Current page audit</h2>
+  <p class="sub">An all-dark page, about 6,400px tall on desktop and 8,300px on mobile. Eight sections in this order:</p>
+
+  <div class="tbl"><table>
+    <thead><tr><th>Section</th><th>What's there</th><th>Assessment</th></tr></thead>
+    <tbody>
+      <tr><td>Hero</td><td>"Frontend hosting for the Agent Era". One CTA, "Deploy on Slate". Isometric server illustration.</td><td><span class="pill p-warn">Vague</span> Says when, not why. No docs link, no product visual.</td></tr>
+      <tr><td>Frameworks and agents</td><td>5 framework logos, 5 AI tool logos.</td><td><span class="pill p-warn">Incomplete</span> Docs list 11 frameworks. Astro, Svelte and Vite are missing.</td></tr>
+      <tr><td>Scalable infra</td><td>One paragraph about backend, auth and AI, plus a second isometric illustration.</td><td><span class="pill p-bad">Weak</span> The biggest differentiator gets the least specific copy.</td></tr>
+      <tr><td>Why Slate?</td><td>Free bandwidth, free collaborators, full-stack by default, no monetisation limits.</td><td><span class="pill p-good">Strong</span> The best content on the page, presented at its smallest.</td></tr>
+      <tr><td>Pricing calculator</td><td>Six sliders, all starting at ₹0.00 / $0.00.</td><td><span class="pill p-warn">Oversized</span> 25–31% of the page, before any proof. The free allowances never appear as plain text.</td></tr>
+      <tr><td>Testimonials</td><td>7 quotes in a carousel.</td><td><span class="pill p-bad">Off-topic</span> None mention frontend hosting. Two are analysts, two have no logo.</td></tr>
+      <tr><td>Vibe-coded apps</td><td>Guides for moving Lovable, Bolt.new and v0 apps.</td><td><span class="pill p-good">Good idea</span> A clear audience, shown only as a list of text links.</td></tr>
+      <tr><td>Footer CTA</td><td>"Everything You Need on One Clean Slate."</td><td><span class="pill p-warn">Inconsistent</span> CTA labels vary: Deploy on Slate, Access Catalyst, Sign up, Get started.</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="two" style="margin-top:20px">
+    <div class="col"><h3><span class="pill p-good">Keep</span></h3><ul>
+      <li>The four "Why Slate?" claims, which are real wedges against Vercel and Netlify.</li>
+      <li>On-page pricing transparency. Cloudflare is the only competitor that does this.</li>
+      <li>The Lovable, Bolt and v0 migration angle.</li>
+      <li>The framework and coding-agent compatibility signal.</li>
+    </ul></div>
+    <div class="col"><h3><span class="pill p-bad">Missing</span></h3><ul>
+      <li>Any view of the product: console, deploy log, preview URL or CLI.</li>
+      <li>Previews, rollback, env vars, custom domains, SSL and edge cache, all documented but unmentioned.</li>
+      <li>Trust signals: regions, uptime, compliance, edge network, Zoho's scale.</li>
+      <li>Slate-specific proof and any numbers at all.</li>
+      <li>A path for developers who aren't ready to sign up (docs, quick start, agent prompt).</li>
+    </ul></div>
+  </div>
+</section>
+
+<section id="competitors">
+  <div class="eyebrow">03 · Landscape</div>
+  <h2>How competitors sell frontend hosting</h2>
+  <p class="sub">Live pages and pricing pages, checked 22 Dec 2026. Slate's row is highlighted.</p>
+
+  <div class="tbl"><table>
+    <thead><tr><th>Product</th><th>Hero line</th><th>Free tier</th><th>Seats</th><th>Commercial use on free</th><th>Standout page tactic</th></tr></thead>
+    <tbody>
+      <tr class="us"><td><b>Catalyst Slate</b></td><td>"Frontend hosting for the Agent Era"</td><td>Unlimited bandwidth, 300k requests, ~3 build min</td><td>Unlimited</td><td><span class="pill p-good">Allowed</span></td><td>On-page price calculator</td></tr>
+      <tr><td>Vercel</td><td>"Agentic Infrastructure"</td><td>100 GB, 1M requests; paused at limit</td><td>1</td><td><span class="pill p-bad">Banned</span></td><td>Drag-to-deploy in the hero; a customer stat in every section</td></tr>
+      <tr><td>Netlify</td><td>"Where apps come to life"</td><td>300 credits (~15 GB if all bandwidth)</td><td>1</td><td><span class="pill p-good">Allowed</span></td><td>Interactive prompt → versions → analytics mockup; live deploy counter</td></tr>
+      <tr><td>Cloudflare Pages</td><td>"Build and deploy full-stack applications instantly"</td><td>Unlimited static bandwidth, 500 builds</td><td>Unlimited</td><td><span class="pill p-warn">Not stated</span></td><td>Tabbed code editor showing DB, KV and AI bindings; inline pricing table</td></tr>
+      <tr><td>Render</td><td>"Your fastest path to production for…" (rotating)</td><td>5 GB, 500 build min</td><td>1</td><td><span class="pill p-warn">Not stated</span></td><td>Live build log beside an architecture canvas; compare and migration pages</td></tr>
+      <tr><td>Firebase App Hosting</td><td>"Build and deploy modern, full-stack web apps"</td><td>Needs a card (Blaze); 10 GiB</td><td>—</td><td><span class="pill p-good">Allowed</span></td><td>Borrows Google Cloud's name. No social proof at all.</td></tr>
+      <tr><td>AWS Amplify</td><td>"Startup speed meets AWS scale"</td><td>100 GB, 25 apps; paused at limit</td><td>No seat fees</td><td><span class="pill p-warn">Not stated</span></td><td>"Copy prompt" for your coding agent as the main CTA</td></tr>
+      <tr><td>Railway</td><td>"Let agents ship products as fast as they write code"</td><td>$5 credit; services sleep</td><td>1 workspace</td><td><span class="pill p-warn">Not stated</span></td><td>"Alternative to [logos]" under each capability; curl installer CTA</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="two" style="margin-top:24px">
+    <div class="col">
+      <h3>What every strong page has</h3>
+      <ul>
+        <li>An outcome headline with a scale arc ("first user to your billionth", "day 1 to day 100").</li>
+        <li>Two CTAs: start free, plus talk to sales or read the docs.</li>
+        <li>A way in for coding agents next to the hero: a prompt to paste, an <code>agents.md</code>, a one-line installer. Six of seven have it.</li>
+        <li>The git push → preview → rollback loop shown as real UI.</li>
+        <li>Proof placed next to the claim it supports, not in one logo wall.</li>
+        <li>A security and compliance strip.</li>
+        <li>Clear cost-control messaging: spend caps, "zero surprises".</li>
+      </ul>
+    </div>
+    <div class="col">
+      <h3>Ideas worth borrowing</h3>
+      <ul>
+        <li><b>Deploy from the page</b> (Vercel, Netlify): drop a zip or a Lovable export and get a live URL.</li>
+        <li><b>"Replaces [logos]"</b> (Railway): "Vercel + Supabase + Auth0 + S3, in one project" makes the bundle concrete.</li>
+        <li><b>Build log beside architecture</b> (Render): fits the frontend-plus-backend story exactly.</li>
+        <li><b>Tabbed code</b> (Cloudflare): a frontend calling a Function, Data Store and Zia in three tabs.</li>
+        <li><b>Compare and migrate pages</b> (Render): "Moving off Vercel Hobby because you're making money?"</li>
+        <li><b>Use-case tabs</b> (Netlify): customer portal, internal tool, marketing site, AI app.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="strengths">
+  <div class="eyebrow">04 · Positioning</div>
+  <h2>Where Catalyst wins</h2>
+  <p class="sub">Ranked by how defensible each claim is and how little the competition says about it. Each carries the risk to check before it goes on the page.</p>
+
+  <div class="strengths">
+    <div class="strength"><div class="tag"><b>Free tier</b>nobody matches</div><div>
+      <h3>Commercial use, unlimited seats, unlimited bandwidth</h3>
+      <p>Vercel bans commercial use on Hobby and pauses overages. Netlify and Render allow one member. Firebase needs a card. Slate beats each on at least two counts. Today this is four small cards; it should be a side-by-side table.</p>
+      <p class="risk">Risk: the ~3 build-minute allowance undercuts it. Fix the allowance or explain it before leading with free.</p>
+    </div></div>
+    <div class="strength"><div class="tag"><b>Full stack</b>native, not partners</div><div>
+      <h3>The backend is already in the project</h3>
+      <p>Vercel and Netlify reach databases, storage and AI through marketplace partners. Slate's project already has SQL, NoSQL, auth, storage, cron, events, AI and headless browsers. Only the new AWS Amplify comes close, and it doesn't bundle AI or browsers.</p>
+      <p class="risk">Risk: Slate and Functions sit on separate domains, so cross-origin setup is needed. Show it as one or two lines of code, not a hidden gotcha.</p>
+    </div></div>
+    <div class="strength"><div class="tag"><b>7 regions</b>data residency</div><div>
+      <h3>Host where your customers' data must live</h3>
+      <p>No competitor page names jurisdictions. Catalyst runs in the US, EU, India, Australia, Japan, Saudi Arabia and Canada. That speaks directly to India's DPDP Act, Saudi PDPL, GDPR and Canadian buyers, who get nothing from US-first hosts.</p>
+      <p class="risk">Risk: confirm Slate (not only Catalyst) is live in all seven, including JP and SA.</p>
+    </div></div>
+    <div class="strength"><div class="tag"><b>Zoho data</b>business apps</div><div>
+      <h3>Build portals and tools on Zoho CRM, Books and Desk data</h3>
+      <p>No hosting company can say "ship a customer portal on your CRM data with no glue code". Zoho has a very large installed base of businesses and partners who build exactly these apps.</p>
+      <p class="risk">Risk: needs one real working example (template or case study) to be credible.</p>
+    </div></div>
+    <div class="strength"><div class="tag"><b>Agents</b>with guardrails</div><div>
+      <h3>Agent-ready, with developers in control</h3>
+      <p>Catalyst ships agent skills, an MCP server and Claude and Codex plugins, plus separate environments, scoped permissions and an audit trail. Competitors sell agent speed; Catalyst can sell agent speed you can trust in production.</p>
+      <p class="risk">Risk: "Agent Era" is now everyone's headline. Lead with the outcome, not the era.</p>
+    </div></div>
+    <div class="strength"><div class="tag"><b>Agencies</b>and SMB builders</div><div>
+      <h3>Your whole client list, no seat fees</h3>
+      <p>Competitors aim at startups and enterprises. Unlimited free collaborators plus Zoho's partner network makes Slate the obvious host for agencies building on business apps.</p>
+      <p class="risk">Risk: this is a segment page or section, not the hero.</p>
+    </div></div>
+  </div>
+</section>
+
+<section id="proposal">
+  <div class="eyebrow">05 · To-be</div>
+  <h2>Proposed page structure</h2>
+  <p class="sub">Order follows what a developer needs to decide: what it is, does it work with my stack, show me, why you over Vercel, what does it cost, who else uses it, start.</p>
+
+  <h3>Three hero directions to test</h3>
+  <div class="heroes">
+    <div class="heroopt"><div class="angle">A · Full stack</div><div class="h">Ship your frontend. The backend is already here.</div><p>Git push to a live URL, with database, auth, storage and AI in the same project. Leads with the strongest structural difference.</p></div>
+    <div class="heroopt"><div class="angle">B · Free tier</div><div class="h">Frontend hosting with no bandwidth bills and no seat fees.</div><p>Commercial use allowed on the free plan. The sharpest wedge against Vercel, but only after the build allowance is fixed.</p></div>
+    <div class="heroopt"><div class="angle">C · Regions</div><div class="h">Host your app where your users' data has to stay.</div><p>Seven regions, one platform. Strongest for India, the EU, the Middle East and enterprise buyers.</p></div>
+  </div>
+
+  <ol class="schematic">
+    <li class="hero"><div><h3>Hero</h3>
+      <p class="why">Outcome headline (A, B or C), a one-line subhead naming git push, previews and the native backend. Primary CTA "Deploy free", secondary "Read the docs", plus a "Copy prompt for your coding agent" button. Visual: a real deploy log beside the project's architecture (frontend → Function → Data Store), animated.</p></div></li>
+    <li><div><h3>Works with your stack</h3>
+      <p class="why">All 11 frameworks plus Lovable, Bolt.new, v0, Claude Code, Cursor, Copilot. One row each, no body copy needed.</p></div></li>
+    <li><div><h3>The deploy loop, shown</h3>
+      <p class="why">Three steps as real UI: connect a repo → every PR gets a preview URL → promote or roll back. Under it, the features docs already cover: custom domains with free SSL, env vars, edge cache, logs.</p>
+      <p class="copy">Push a branch. Get a URL. Ship it or roll it back.</p></div></li>
+    <li><div><h3>Full stack in one project</h3>
+      <p class="why">Tabbed code: the frontend calling a Function, querying Data Store, calling Zia. A "Replaces" row beneath: hosting + database + auth + storage + AI vendors.</p>
+      <p class="copy">One project, one bill, one console.</p></div></li>
+    <li><div><h3>Slate vs. the usual suspects</h3>
+      <p class="why">A plain comparison table against Vercel, Netlify and Render: bandwidth, seats, commercial use on free, native backend, regions. Replaces the four "Why Slate?" cards with evidence.</p></div></li>
+    <li><div><h3>Built for where your users are</h3>
+      <p class="why">A map or list of the seven regions with the matching Slate domain, plus security and compliance badges and Zoho's scale.</p></div></li>
+    <li><div><h3>Build on your Zoho data</h3>
+      <p class="why">Use-case tabs: customer portal on CRM, invoice dashboard on Books, internal tool, AI app, marketing site. Each with a template to deploy.</p></div></li>
+    <li><div><h3>Pricing, summarised</h3>
+      <p class="why">Free allowances as plain numbers first ("Unlimited bandwidth · Unlimited teammates · 300k requests"). The calculator moves behind an "Estimate your bill" toggle or to the pricing page. Currency always labelled.</p></div></li>
+    <li><div><h3>Proof</h3>
+      <p class="why">Two or three Slate-specific stories with a number each, placed near the claims they back. Drop analyst quotes from this page.</p></div></li>
+    <li><div><h3>Moving from somewhere else?</h3>
+      <p class="why">Cards for Vercel, Netlify, Lovable, Bolt.new and v0 migration guides. The vibe-coder section becomes this.</p></div></li>
+    <li><div><h3>FAQ and final CTA</h3>
+      <p class="why">Build limits, SSR support, custom domains, what happens at the free limit. One CTA label used everywhere on the page.</p></div></li>
+  </ol>
+</section>
+
+<section id="skills">
+  <div class="eyebrow">06 · Tooling</div>
+  <h2>Design skills worth using</h2>
+  <p class="sub">From the Anthropic plugin directory and the wider community. None are installed in this workspace yet, except Catalyst Studio.</p>
+
+  <div class="skills">
+    <div class="skill"><div><h3>frontend-design</h3><div class="by">Anthropic · official plugin</div></div><div class="pills"><span class="pill p-acc">Recommended</span><span class="pill p-good">Build</span></div>
+      <p>Anthropic's own skill for distinctive, production-grade UI. It pushes away from generic AI-looking layouts and toward deliberate type, colour and motion. In one public comparison it was about twice as fast and used half the tokens of ui-ux-pro-max. Use it to build the actual page.</p></div>
+    <div class="skill"><div><h3>Landing Page Design</h3><div class="by">UXKIN · community plugin</div></div><div class="pills"><span class="pill p-acc">Recommended</span><span class="pill p-good">Plan · Build · Review</span></div>
+      <p>Made for exactly this job: one visitor and one action, a headline that states the result, real proof and screenshots, sections in the order visitors need them, checked on desktop and phone. Has <code>/plan</code>, <code>/build</code> and <code>/review</code> commands. Its optional UXKIN design-system search is a paid service; the skills work without it.</p></div>
+    <div class="skill"><div><h3>Design</h3><div class="by">Anthropic · official plugin</div></div><div class="pills"><span class="pill p-good">Critique · Copy · A11y</span></div>
+      <p>Design critique, UX copy, accessibility review, design system and dev handoff skills, with an optional Figma connector. Use it to review drafts and tighten copy.</p></div>
+    <div class="skill"><div><h3>VectorLab UI/UX Skills</h3><div class="by">VectorLab · community plugin</div></div><div class="pills"><span class="pill p-good">Polish</span></div>
+      <p>Small focused skills: anti-slop, typography, spacing, colour palette, motion, reduced motion, viewports, UX audit. Good as a final polish pass.</p></div>
+    <div class="skill"><div><h3>ui-ux-pro-max</h3><div class="by">nextlevelbuilder · GitHub, not in the directory</div></div><div class="pills"><span class="pill p-warn">Optional</span></div>
+      <p>The most popular community design skill, with a large library of styles, palettes and font pairings. Slower and heavier on tokens. Third-party code: read it before installing.</p></div>
+    <div class="skill"><div><h3>Catalyst Studio</h3><div class="by">Already installed in this workspace</div></div><div class="pills"><span class="pill p-good">Hero motion</span></div>
+      <p>Makes Catalyst motion pieces in the house style, with the Zoho Puvi font and Catalyst logo. Use it for the hero's deploy-log animation and section loops so the page matches Catalyst's brand.</p></div>
+  </div>
+</section>
+
+<section id="plan">
+  <div class="eyebrow">07 · Plan</div>
+  <h2>How we build it</h2>
+  <ol class="steps">
+    <li><b>Lock the message.</b> Pick a hero direction (A, B or C), and settle the open questions in the next section so every claim is safe to publish.</li>
+    <li><b>Wireframe the 11 sections</b> on a design canvas, with real copy instead of placeholder text. Review with the Landing Page Design <code>/review</code> and Design critique skills.</li>
+    <li><b>Build a high-fidelity prototype</b> with frontend-design, in Catalyst's existing visual language (dark ground, gradient accents, Puvi). A working HTML or Next.js page, desktop and mobile.</li>
+    <li><b>Make the hero motion</b> with Catalyst Studio: deploy log on one side, architecture lighting up on the other.</li>
+    <li><b>Polish and audit:</b> accessibility review, reduced motion, mobile, copy consistency (one CTA label).</li>
+    <li><b>Host the prototype on Slate itself.</b> The redesign doubles as a live demo of the product it sells.</li>
+  </ol>
+</section>
+
+<section id="verify">
+  <div class="eyebrow">08 · Open questions</div>
+  <h2>Verify before launch</h2>
+  <p class="sub">Claims the new page would lean on that the public docs don't settle.</p>
+  <ul class="verify">
+    <li><b>Build allowance.</b> Is 12 GB-min on a 4 GB machine really ~3 minutes a month? If so, it needs raising or explaining before the page leads on "free".</li>
+    <li><b>Behaviour at the free limit.</b> Does a free project pause, throttle, or start billing (with the $5 minimum)? This decides whether "never paused" is a safe contrast with Vercel.</li>
+    <li><b>Regions for Slate specifically.</b> Docs show Slate domains for US, EU, IN, AU and CA. Confirm JP and SA.</li>
+    <li><b>Edge network.</b> Number of edge locations, TTL and purge controls. None are documented.</li>
+    <li><b>Compliance.</b> Which certifications (SOC 2, ISO 27001, HIPAA, GDPR) apply to Catalyst and can be named.</li>
+    <li><b>Domains.</b> Apex domain support and the one-domain-per-app limit.</li>
+    <li><b>Proof.</b> Two or three customers using Slate specifically, willing to share a number.</li>
+  </ul>
+</section>
+
+<section id="sources">
+  <div class="eyebrow">09 · Sources</div>
+  <h2>Sources</h2>
+  <ul class="sources">
+    <li><a href="https://catalyst.zoho.com/slate/">Catalyst Slate page</a></li>
+    <li><a href="https://catalyst.zoho.com/">Catalyst home</a></li>
+    <li><a href="https://catalyst.zoho.com/pricing.html">Catalyst pricing</a></li>
+    <li><a href="https://catalyst.zoho.com/free-tier/">Catalyst free tier</a></li>
+    <li><a href="https://docs.catalyst.zoho.com/en/slate/">Slate docs</a></li>
+    <li><a href="https://docs.catalyst.zoho.com/en/slate/help/deployment-previews/">Slate deployment previews</a></li>
+    <li><a href="https://docs.catalyst.zoho.com/en/slate/help/custom-domains/">Slate custom domains</a></li>
+    <li><a href="https://vercel.com">Vercel</a> · <a href="https://vercel.com/pricing">pricing</a> · <a href="https://vercel.com/legal/terms">terms</a></li>
+    <li><a href="https://www.netlify.com">Netlify</a> · <a href="https://www.netlify.com/pricing/">pricing</a></li>
+    <li><a href="https://www.cloudflare.com/developer-platform/products/pages/">Cloudflare Pages</a> · <a href="https://developers.cloudflare.com/pages/platform/limits/">limits</a></li>
+    <li><a href="https://render.com">Render</a> · <a href="https://render.com/pricing">pricing</a></li>
+    <li><a href="https://firebase.google.com/products/app-hosting">Firebase App Hosting</a> · <a href="https://firebase.google.com/docs/app-hosting/costs">costs</a></li>
+    <li><a href="https://aws.amazon.com/amplify/">AWS Amplify</a> · <a href="https://aws.amazon.com/amplify/pricing/">pricing</a></li>
+    <li><a href="https://railway.com">Railway</a> · <a href="https://railway.com/pricing">pricing</a></li>
+    <li><a href="https://github.com/anthropics/claude-plugins-official">frontend-design (Anthropic)</a></li>
+    <li><a href="https://uxplanet.org/ive-tested-3-popular-claude-code-skills-for-web-design-24b7866e05a7">UX Planet: three design skills compared</a></li>
+    <li><a href="https://www.mintlify.com/nextlevelbuilder/ui-ux-pro-max-skill/platforms/claude-code">ui-ux-pro-max docs</a></li>
+  </ul>
+  <footer>Competitor pricing and terms change often. Recheck the comparison table before it goes on a public page.</footer>
+</section>
+</main>
+</div>

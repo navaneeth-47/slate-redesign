@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catalyst Slate: frontend hosting, backend included</title>
+<meta name="description" content="Deploy any framework from Git, the CLI, or your coding agent. Bandwidth and seats are free, and the backend is already there.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-nextdotjs" viewBox="0 0 24 24"><path d="M18.665 21.978C16.758 23.255 14.465 24 12 24 5.377 24 0 18.623 0 12S5.377 0 12 0s12 5.377 12 12c0 3.583-1.574 6.801-4.067 9.001L9.219 7.2H7.2v9.596h1.615V9.251l9.85 12.727Zm-3.332-8.533 1.6 2.061V7.2h-1.6v6.245Z"/></symbol><symbol id="i-react" viewBox="0 0 24 24"><path d="M14.23 12.004a2.236 2.236 0 0 1-2.235 2.236 2.236 2.236 0 0 1-2.236-2.236 2.236 2.236 0 0 1 2.235-2.236 2.236 2.236 0 0 1 2.236 2.236zm2.648-10.69c-1.346 0-3.107.96-4.888 2.622-1.78-1.653-3.542-2.602-4.887-2.602-.41 0-.783.093-1.106.278-1.375.793-1.683 3.264-.973 6.365C1.98 8.917 0 10.42 0 12.004c0 1.59 1.99 3.097 5.043 4.03-.704 3.113-.39 5.588.988 6.38.32.187.69.275 1.102.275 1.345 0 3.107-.96 4.888-2.624 1.78 1.654 3.542 2.603 4.887 2.603.41 0 .783-.09 1.106-.275 1.374-.792 1.683-3.263.973-6.365C22.02 15.096 24 13.59 24 12.004c0-1.59-1.99-3.097-5.043-4.032.704-3.11.39-5.587-.988-6.38-.318-.184-.688-.277-1.092-.278zm-.005 1.09v.006c.225 0 .406.044.558.127.666.382.955 1.835.73 3.704-.054.46-.142.945-.25 1.44-.96-.236-2.006-.417-3.107-.534-.66-.905-1.345-1.727-2.035-2.447 1.592-1.48 3.087-2.292 4.105-2.295zm-9.77.02c1.012 0 2.514.808 4.11 2.28-.686.72-1.37 1.537-2.02 2.442-1.107.117-2.154.298-3.113.538-.112-.49-.195-.964-.254-1.42-.23-1.868.054-3.32.714-3.707.19-.09.4-.127.563-.132zm4.882 3.05c.455.468.91.992 1.36 1.564-.44-.02-.89-.034-1.345-.034-.46 0-.915.01-1.36.034.44-.572.895-1.096 1.345-1.565zM12 8.1c.74 0 1.477.034 2.202.093.406.582.802 1.203 1.183 1.86.372.64.71 1.29 1.018 1.946-.308.655-.646 1.31-1.013 1.95-.38.66-.773 1.288-1.18 1.87-.728.063-1.466.098-2.21.098-.74 0-1.477-.035-2.202-.093-.406-.582-.802-1.204-1.183-1.86-.372-.64-.71-1.29-1.018-1.946.303-.657.646-1.313 1.013-1.954.38-.66.773-1.286 1.18-1.868.728-.064 1.466-.098 2.21-.098zm-3.635.254c-.24.377-.48.763-.704 1.16-.225.39-.435.782-.635 1.174-.265-.656-.49-1.31-.676-1.947.64-.15 1.315-.283 2.015-.386zm7.26 0c.695.103 1.365.23 2.006.387-.18.632-.405 1.282-.66 1.933-.2-.39-.41-.783-.64-1.174-.225-.392-.465-.774-.705-1.146zm3.063.675c.484.15.944.317 1.375.498 1.732.74 2.852 1.708 2.852 2.476-.005.768-1.125 1.74-2.857 2.475-.42.18-.88.342-1.355.493-.28-.958-.646-1.956-1.1-2.98.45-1.017.81-2.01 1.085-2.964zm-13.395.004c.278.96.645 1.957 1.1 2.98-.45 1.017-.812 2.01-1.086 2.964-.484-.15-.944-.318-1.37-.5-1.732-.737-2.852-1.706-2.852-2.474 0-.768 1.12-1.742 2.852-2.476.42-.18.88-.342 1.356-.494zm11.678 4.28c.265.657.49 1.312.676 1.948-.64.157-1.316.29-2.016.39.24-.375.48-.762.705-1.158.225-.39.435-.788.636-1.18zm-9.945.02c.2.392.41.783.64 1.175.23.39.465.772.705 1.143-.695-.102-1.365-.23-2.006-.386.18-.63.406-1.282.66-1.933zM17.92 16.32c.112.493.2.968.254 1.423.23 1.868-.054 3.32-.714 3.708-.147.09-.338.128-.563.128-1.012 0-2.514-.807-4.11-2.28.686-.72 1.37-1.536 2.02-2.44 1.107-.118 2.154-.3 3.113-.54zm-11.83.01c.96.234 2.006.415 3.107.532.66.905 1.345 1.727 2.035 2.446-1.595 1.483-3.092 2.295-4.11 2.295-.22-.005-.406-.05-.553-.132-.666-.38-.955-1.834-.73-3.703.054-.46.142-.944.25-1.438zm4.56.64c.44.02.89.034 1.345.034.46 0 .915-.01 1.36-.034-.44.572-.895 1.095-1.345 1.565-.455-.47-.91-.993-1.36-1.565z"/></symbol><symbol id="i-vuedotjs" viewBox="0 0 24 24"><path d="M24,1.61H14.06L12,5.16,9.94,1.61H0L12,22.39ZM12,14.08,5.16,2.23H9.59L12,6.41l2.41-4.18h4.43Z"/></symbol><symbol id="i-angular" viewBox="0 0 24 24"><path d="M16.712 17.711H7.288l-1.204 2.916L12 24l5.916-3.373-1.204-2.916ZM14.692 0l7.832 16.855.814-12.856L14.692 0ZM9.308 0 .662 3.999l.814 12.856L9.308 0Zm-.405 13.93h6.198L12 6.396 8.903 13.93Z"/></symbol><symbol id="i-nuxt" viewBox="0 0 24 24"><path d="M13.4642 19.8295h8.9218c.2834 0 .5618-.0723.8072-.2098a1.5899 1.5899 0 0 0 .5908-.5732 1.5293 1.5293 0 0 0 .216-.783 1.529 1.529 0 0 0-.2167-.7828L17.7916 7.4142a1.5904 1.5904 0 0 0-.5907-.573 1.6524 1.6524 0 0 0-.807-.2099c-.2833 0-.5616.0724-.807.2098a1.5904 1.5904 0 0 0-.5907.5731L13.4642 9.99l-2.9954-5.0366a1.5913 1.5913 0 0 0-.591-.573 1.6533 1.6533 0 0 0-.8071-.2098c-.2834 0-.5617.0723-.8072.2097a1.5913 1.5913 0 0 0-.591.573L.2168 17.4808A1.5292 1.5292 0 0 0 0 18.2635c-.0001.2749.0744.545.216.783a1.59 1.59 0 0 0 .5908.5732c.2454.1375.5238.2098.8072.2098h5.6003c2.219 0 3.8554-.9454 4.9813-2.7899l2.7337-4.5922L16.3935 9.99l4.3944 7.382h-5.8586ZM7.123 17.3694l-3.9083-.0009 5.8586-9.8421 2.9232 4.921-1.9572 3.2892c-.7478 1.1967-1.5972 1.6328-2.9163 1.6328z"/></symbol><symbol id="i-svelte" viewBox="0 0 24 24"><path d="M10.354 21.125a4.44 4.44 0 0 1-4.765-1.767 4.109 4.109 0 0 1-.703-3.107 3.898 3.898 0 0 1 .134-.522l.105-.321.287.21a7.21 7.21 0 0 0 2.186 1.092l.208.063-.02.208a1.253 1.253 0 0 0 .226.83 1.337 1.337 0 0 0 1.435.533 1.231 1.231 0 0 0 .343-.15l5.59-3.562a1.164 1.164 0 0 0 .524-.778 1.242 1.242 0 0 0-.211-.937 1.338 1.338 0 0 0-1.435-.533 1.23 1.23 0 0 0-.343.15l-2.133 1.36a4.078 4.078 0 0 1-1.135.499 4.44 4.44 0 0 1-4.765-1.766 4.108 4.108 0 0 1-.702-3.108 3.855 3.855 0 0 1 1.742-2.582l5.589-3.563a4.072 4.072 0 0 1 1.135-.499 4.44 4.44 0 0 1 4.765 1.767 4.109 4.109 0 0 1 .703 3.107 3.943 3.943 0 0 1-.134.522l-.105.321-.286-.21a7.204 7.204 0 0 0-2.187-1.093l-.208-.063.02-.207a1.255 1.255 0 0 0-.226-.831 1.337 1.337 0 0 0-1.435-.532 1.231 1.231 0 0 0-.343.15L8.62 9.368a1.162 1.162 0 0 0-.524.778 1.24 1.24 0 0 0 .211.937 1.338 1.338 0 0 0 1.435.533 1.235 1.235 0 0 0 .344-.151l2.132-1.36a4.067 4.067 0 0 1 1.135-.498 4.44 4.44 0 0 1 4.765 1.766 4.108 4.108 0 0 1 .702 3.108 3.857 3.857 0 0 1-1.742 2.583l-5.589 3.562a4.072 4.072 0 0 1-1.135.499m10.358-17.95C18.484-.015 14.082-.96 10.9 1.068L5.31 4.63a6.412 6.412 0 0 0-2.896 4.295 6.753 6.753 0 0 0 .666 4.336 6.43 6.43 0 0 0-.96 2.396 6.833 6.833 0 0 0 1.168 5.167c2.229 3.19 6.63 4.135 9.812 2.108l5.59-3.562a6.41 6.41 0 0 0 2.896-4.295 6.756 6.756 0 0 0-.665-4.336 6.429 6.429 0 0 0 .958-2.396 6.831 6.831 0 0 0-1.167-5.168Z"/></symbol><symbol id="i-astro" viewBox="0 0 24 24"><path d="M8.358 20.162c-1.186-1.07-1.532-3.316-1.038-4.944.856 1.026 2.043 1.352 3.272 1.535 1.897.283 3.76.177 5.522-.678.202-.098.388-.229.608-.36.166.473.209.95.151 1.437-.14 1.185-.738 2.1-1.688 2.794-.38.277-.782.525-1.175.787-1.205.804-1.531 1.747-1.078 3.119l.044.148a3.158 3.158 0 0 1-1.407-1.188 3.31 3.31 0 0 1-.544-1.815c-.004-.32-.004-.642-.048-.958-.106-.769-.472-1.113-1.161-1.133-.707-.02-1.267.411-1.415 1.09-.012.053-.028.104-.045.165h.002zm-5.961-4.445s3.24-1.575 6.49-1.575l2.451-7.565c.092-.366.36-.614.662-.614.302 0 .57.248.662.614l2.45 7.565c3.85 0 6.491 1.575 6.491 1.575L16.088.727C15.93.285 15.663 0 15.303 0H8.697c-.36 0-.615.285-.784.727l-5.516 14.99z"/></symbol><symbol id="i-claude" viewBox="0 0 24 24"><path d="m4.7144 15.9555 4.7174-2.6471.079-.2307-.079-.1275h-.2307l-.7893-.0486-2.6956-.0729-2.3375-.0971-2.2646-.1214-.5707-.1215-.5343-.7042.0546-.3522.4797-.3218.686.0608 1.5179.1032 2.2767.1578 1.6514.0972 2.4468.255h.3886l.0546-.1579-.1336-.0971-.1032-.0972L6.973 9.8356l-2.55-1.6879-1.3356-.9714-.7225-.4918-.3643-.4614-.1578-1.0078.6557-.7225.8803.0607.2246.0607.8925.686 1.9064 1.4754 2.4893 1.8336.3643.3035.1457-.1032.0182-.0728-.164-.2733-1.3539-2.4467-1.445-2.4893-.6435-1.032-.17-.6194c-.0607-.255-.1032-.4674-.1032-.7285L6.287.1335 6.6997 0l.9957.1336.419.3642.6192 1.4147 1.0018 2.2282 1.5543 3.0296.4553.8985.2429.8318.091.255h.1579v-.1457l.1275-1.706.2368-2.0947.2307-2.6957.0789-.7589.3764-.9107.7468-.4918.5828.2793.4797.686-.0668.4433-.2853 1.8517-.5586 2.9021-.3643 1.9429h.2125l.2429-.2429.9835-1.3053 1.6514-2.0643.7286-.8196.85-.9046.5464-.4311h1.0321l.759 1.1293-.34 1.1657-1.0625 1.3478-.8804 1.1414-1.2628 1.7-.7893 1.36.0729.1093.1882-.0183 2.8535-.607 1.5421-.2794 1.8396-.3157.8318.3886.091.3946-.3278.8075-1.967.4857-2.3072.4614-3.4364.8136-.0425.0304.0486.0607 1.5482.1457.6618.0364h1.621l3.0175.2247.7892.522.4736.6376-.079.4857-1.2142.6193-1.6393-.3886-3.825-.9107-1.3113-.3279h-.1822v.1093l1.0929 1.0686 2.0035 1.8092 2.5075 2.3314.1275.5768-.3218.4554-.34-.0486-2.2039-1.6575-.85-.7468-1.9246-1.621h-.1275v.17l.4432.6496 2.3436 3.5214.1214 1.0807-.17.3521-.6071.2125-.6679-.1214-1.3721-1.9246L14.38 17.959l-1.1414-1.9428-.1397.079-.674 7.2552-.3156.3703-.7286.2793-.6071-.4614-.3218-.7468.3218-1.4753.3886-1.9246.3157-1.53.2853-1.9004.17-.6314-.0121-.0425-.1397.0182-1.4328 1.9672-2.1796 2.9446-1.7243 1.8456-.4128.164-.7164-.3704.0667-.6618.4008-.5889 2.386-3.0357 1.4389-1.882.929-1.0868-.0062-.1579h-.0546l-6.3385 4.1164-1.1293.1457-.4857-.4554.0608-.7467.2307-.2429 1.9064-1.3114Z"/></symbol><symbol id="i-cursor" viewBox="0 0 24 24"><path d="M11.503.131 1.891 5.678a.84.84 0 0 0-.42.726v11.188c0 .3.162.575.42.724l9.609 5.55a1 1 0 0 0 .998 0l9.61-5.55a.84.84 0 0 0 .42-.724V6.404a.84.84 0 0 0-.42-.726L12.497.131a1.01 1.01 0 0 0-.996 0M2.657 6.338h18.55c.263 0 .43.287.297.515L12.23 22.918c-.062.107-.229.064-.229-.06V12.335a.59.59 0 0 0-.295-.51l-9.11-5.257c-.109-.063-.064-.23.061-.23"/></symbol><symbol id="i-openai" viewBox="0 0 24 24"><path d="M22.2819 9.8211a5.9847 5.9847 0 0 0-.5157-4.9108 6.0462 6.0462 0 0 0-6.5098-2.9A6.0651 6.0651 0 0 0 4.9807 4.1818a5.9847 5.9847 0 0 0-3.9977 2.9 6.0462 6.0462 0 0 0 .7427 7.0966 5.98 5.98 0 0 0 .511 4.9107 6.051 6.051 0 0 0 6.5146 2.9001A5.9847 5.9847 0 0 0 13.2599 24a6.0557 6.0557 0 0 0 5.7718-4.2058 5.9894 5.9894 0 0 0 3.9977-2.9001 6.0557 6.0557 0 0 0-.7475-7.0729zm-9.022 12.6081a4.4755 4.4755 0 0 1-2.8764-1.0408l.1419-.0804 4.7783-2.7582a.7948.7948 0 0 0 .3927-.6813v-6.7369l2.02 1.1686a.071.071 0 0 1 .038.052v5.5826a4.504 4.504 0 0 1-4.4945 4.4944zm-9.6607-4.1254a4.4708 4.4708 0 0 1-.5346-3.0137l.142.0852 4.783 2.7582a.7712.7712 0 0 0 .7806 0l5.8428-3.3685v2.3324a.0804.0804 0 0 1-.0332.0615L9.74 19.9502a4.4992 4.4992 0 0 1-6.1408-1.6464zM2.3408 7.8956a4.485 4.485 0 0 1 2.3655-1.9728V11.6a.7664.7664 0 0 0 .3879.6765l5.8144 3.3543-2.0201 1.1685a.0757.0757 0 0 1-.071 0l-4.8303-2.7865A4.504 4.504 0 0 1 2.3408 7.872zm16.5963 3.8558L13.1038 8.364 15.1192 7.2a.0757.0757 0 0 1 .071 0l4.8303 2.7913a4.4944 4.4944 0 0 1-.6765 8.1042v-5.6772a.79.79 0 0 0-.407-.667zm2.0107-3.0231l-.142-.0852-4.7735-2.7818a.7759.7759 0 0 0-.7854 0L9.409 9.2297V6.8974a.0662.0662 0 0 1 .0284-.0615l4.8303-2.7866a4.4992 4.4992 0 0 1 6.6802 4.66zM8.3065 12.863l-2.02-1.1638a.0804.0804 0 0 1-.038-.0567V6.0742a4.4992 4.4992 0 0 1 7.3757-3.4537l-.142.0805L8.704 5.459a.7948.7948 0 0 0-.3927.6813zm1.0976-2.3654l2.602-1.4998 2.6069 1.4998v2.9994l-2.5974 1.4997-2.6067-1.4997Z"/></symbol><symbol id="i-googlegemini" viewBox="0 0 24 24"><path d="M11.04 19.32Q12 21.51 12 24q0-2.49.93-4.68.96-2.19 2.58-3.81t3.81-2.55Q21.51 12 24 12q-2.49 0-4.68-.93a12.3 12.3 0 0 1-3.81-2.58 12.3 12.3 0 0 1-2.58-3.81Q12 2.49 12 0q0 2.49-.96 4.68-.93 2.19-2.55 3.81a12.3 12.3 0 0 1-3.81 2.58Q2.49 12 0 12q2.49 0 4.68.96 2.19.93 3.81 2.55t2.55 3.81"/></symbol><symbol id="i-githubcopilot" viewBox="0 0 24 24"><path d="M23.922 16.997C23.061 18.492 18.063 22.02 12 22.02 5.937 22.02.939 18.492.078 16.997A.641.641 0 0 1 0 16.741v-2.869a.883.883 0 0 1 .053-.22c.372-.935 1.347-2.292 2.605-2.656.167-.429.414-1.055.644-1.517a10.098 10.098 0 0 1-.052-1.086c0-1.331.282-2.499 1.132-3.368.397-.406.89-.717 1.474-.952C7.255 2.937 9.248 1.98 11.978 1.98c2.731 0 4.767.957 6.166 2.093.584.235 1.077.546 1.474.952.85.869 1.132 2.037 1.132 3.368 0 .368-.014.733-.052 1.086.23.462.477 1.088.644 1.517 1.258.364 2.233 1.721 2.605 2.656a.841.841 0 0 1 .053.22v2.869a.641.641 0 0 1-.078.256Zm-11.75-5.992h-.344a4.359 4.359 0 0 1-.355.508c-.77.947-1.918 1.492-3.508 1.492-1.725 0-2.989-.359-3.782-1.259a2.137 2.137 0 0 1-.085-.104L4 11.746v6.585c1.435.779 4.514 2.179 8 2.179 3.486 0 6.565-1.4 8-2.179v-6.585l-.098-.104s-.033.045-.085.104c-.793.9-2.057 1.259-3.782 1.259-1.59 0-2.738-.545-3.508-1.492a4.359 4.359 0 0 1-.355-.508Zm2.328 3.25c.549 0 1 .451 1 1v2c0 .549-.451 1-1 1-.549 0-1-.451-1-1v-2c0-.549.451-1 1-1Zm-5 0c.549 0 1 .451 1 1v2c0 .549-.451 1-1 1-.549 0-1-.451-1-1v-2c0-.549.451-1 1-1Zm3.313-6.185c.136 1.057.403 1.913.878 2.497.442.544 1.134.938 2.344.938 1.573 0 2.292-.337 2.657-.751.384-.435.558-1.15.558-2.361 0-1.14-.243-1.847-.705-2.319-.477-.488-1.319-.862-2.824-1.025-1.487-.161-2.192.138-2.533.529-.269.307-.437.808-.438 1.578v.021c0 .265.021.562.063.893Zm-1.626 0c.042-.331.063-.628.063-.894v-.02c-.001-.77-.169-1.271-.438-1.578-.341-.391-1.046-.69-2.533-.529-1.505.163-2.347.537-2.824 1.025-.462.472-.705 1.179-.705 2.319 0 1.211.175 1.926.558 2.361.365.414 1.084.751 2.657.751 1.21 0 1.902-.394 2.344-.938.475-.584.742-1.44.878-2.497Z"/></symbol></svg>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a href="https://catalyst.zoho.com/" class="logo"><img src="resources/assets/logos/catalyst.svg" width="116" height="33" alt="Catalyst by Zoho"></a>
+    <nav aria-label="Main">
+      <a href="https://catalyst.zoho.com/">Services</a><a href="#agents">Agent stack</a><a href="#pricing">Pricing</a><a href="https://docs.catalyst.zoho.com/en/slate/help/introduction/">Documentation</a>
+    </nav>
+    <div class="nav-cta"><a class="signin" href="https://catalyst.zoho.com/signup.html">Sign in</a><a class="btn btn-sm" href="https://catalyst.zoho.com/signup.html">Deploy on Slate</a></div>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero">
+  <div class="wrap hero-top">
+    <h1 class="lines"><span><i>Frontend hosting,</i></span><span><i>backend included.</i></span></h1>
+    <div class="hero-side">
+      <p>Deploy any framework from Git, the CLI, or your coding agent. Bandwidth is free, seats are free, and the backend is already there.</p>
+      <div class="ctas"><a class="btn" href="https://catalyst.zoho.com/signup.html">Deploy on Slate</a><a class="link" href="https://docs.catalyst.zoho.com/en/slate/help/introduction/">Read the docs</a></div>
+    </div>
+  </div>
+  <div class="wrap stage-wrap">
+    <div class="stage" id="stage" role="img" aria-label="A coding agent takes a one-line request, builds an app, runs catalyst deploy slate, and the finished site appears at an onslate.com address.">
+      <div class="agent" aria-hidden="true">
+        <div class="bubble"><span id="prompt"></span><b class="caret"></b></div>
+        <ol id="steps"></ol>
+        <div class="term"><span class="ps">$</span> <span id="cmd"></span></div>
+      </div>
+      <div class="browser" id="browser" aria-hidden="true">
+        <div class="bar"><span class="url" id="url">untitled</span><span class="live">Live</span></div>
+        <div class="view">
+          <div class="scene store" data-scene="0">
+            <div class="b b1"><strong>Zylker</strong><span>Lighting</span><span>Studio</span><span>Journal</span><em>Cart 2</em></div>
+            <div class="b b2"><h3>Light that<br>knows its place.</h3><u>Shop the range</u></div>
+            <div class="b b3"><img src="resources/assets/art/lamp-arc.svg" alt=""></div>
+            <div class="b b4"><img src="resources/assets/art/lamp-globe.svg" alt=""><p>Halo<s>$84</s></p></div>
+            <div class="b b5"><img src="resources/assets/art/lamp-cone.svg" alt=""><p>Pitch<s>$62</s></p></div>
+            <div class="b b6"><img src="resources/assets/art/lamp-arc.svg" alt=""><p>Heron<s>$118</s></p></div>
+          </div>
+          <div class="scene dash" data-scene="1">
+            <div class="b b1"><strong>Dealer portal</strong><span>Orders</span><span>Stock</span><span>Invoices</span><em>Asha R</em></div>
+            <div class="b b2"><h3>148 orders</h3><p>this week</p></div>
+            <div class="b b3 bars"><i style="--h:38%"></i><i style="--h:52%"></i><i style="--h:44%"></i><i style="--h:70%"></i><i style="--h:62%"></i><i style="--h:92%"></i><i style="--h:80%"></i></div>
+            <div class="b b4 row"><span>ZY-2041</span><span>Halo, 40 units</span><em>Packed</em></div>
+            <div class="b b5 row"><span>ZY-2040</span><span>Pitch, 12 units</span><em>Shipped</em></div>
+            <div class="b b6 row"><span>ZY-2039</span><span>Heron, 25 units</span><em>Shipped</em></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="combo" id="combo">
+  <div class="wrap">
+    <h2 class="roll" aria-label="Deploy any framework with any coding agent."><span>Deploy</span> <span class="slot" id="slotA"></span> <span>with</span> <span class="slot" id="slotB"></span></h2>
+    <div class="picks">
+      <div class="set" id="fw" role="group" aria-label="Framework"></div>
+      <div class="set" id="ag" role="group" aria-label="Coding agent"></div>
+    </div>
+    <p class="note">Slate detects the framework, installs, builds, and hosts it. Next.js, Nuxt, Angular, Vue, React, Svelte, Astro, SolidJS, Preact and Vite are supported natively.</p>
+  </div>
+</section>
+
+<section class="stack" id="stack">
+  <div class="pin">
+    <div class="wrap stack-grid">
+      <div class="stack-copy">
+        <h2 class="lines"><span><i>The backend is</i></span><span><i>one layer down.</i></span></h2>
+        <ol id="layers"></ol>
+      </div>
+      <svg id="iso" viewBox="-290 -40 580 880" aria-hidden="true"></svg>
+    </div>
+  </div>
+</section>
+
+<section class="agents" id="agents">
+  <div class="wrap">
+    <div class="head">
+      <h2 class="lines"><span><i>Skilled agents</i></span><span><i>finish the job.</i></span></h2>
+      <div>
+        <p>Same model, same task. With Catalyst Agent Skills and Zoho MCP, builds finish end to end at least 90% of the time, and a person steps in once at most.</p>
+        <button class="cmd" id="copy" type="button"><code>npx skills add catalystbyzoho/agent-skills</code><span aria-live="polite">Copy</span></button>
+      </div>
+    </div>
+    <div class="race" id="race" role="table" aria-label="Task completion without and with Catalyst Agent Skills">
+      <div class="lane" role="row" data-a="25" data-b="90"><span role="rowheader">Claude Opus 5</span><div class="track" role="cell"><i class="was"></i><i class="now"></i><b>25%</b></div></div>
+      <div class="lane" role="row" data-a="35" data-b="92"><span role="rowheader">Claude Haiku 4.5</span><div class="track" role="cell"><i class="was"></i><i class="now"></i><b>35%</b></div></div>
+      <div class="lane" role="row" data-a="55" data-b="95"><span role="rowheader">GPT-5.6 Terra</span><div class="track" role="cell"><i class="was"></i><i class="now"></i><b>55%</b></div></div>
+    </div>
+    <p class="fine"><span class="key k1"></span>Without skills <span class="key k2"></span>With Agent Skills and Zoho MCP. Task completion, from Catalyst's own benchmark.</p>
+    <ul class="rules">
+      <li><strong>Production stays yours</strong>Development and production are separate. Promotion is manual, so the agent never touches prod.</li>
+      <li><strong>Permissions you set</strong>The agent signs in with its own scoped access, and destructive commands are off in non-interactive mode.</li>
+      <li><strong>Everything on record</strong>Application, platform, and MCP tool-call logs show what the agent did, and when.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="band" id="band">
+  <canvas id="flow" aria-hidden="true"></canvas>
+  <div class="wrap band-in">
+    <h2 class="lines"><span><i>Go viral.</i></span><span><i>Bandwidth stays free.</i></span></h2>
+    <div class="meter">
+      <label for="traffic">Traffic this month <output id="tOut">5 GB</output></label>
+      <input type="range" id="traffic" min="0" max="1000" value="0">
+      <div class="bills">
+        <div><strong>$0</strong><span>Bandwidth on Slate</span></div>
+        <div class="them"><strong id="them">$0</strong><span>Same traffic at $0.15 per GB, Render's rate past the 5 GB on its free plan</span></div>
+      </div>
+      <p class="fine">Slate bills CDN requests past the first 300,000 a month, never the gigabytes behind them.</p>
+    </div>
+  </div>
+</section>
+
+<section class="ship" id="ship">
+  <div class="wrap">
+    <h2 class="lines"><span><i>Every push gets</i></span><span><i>its own URL.</i></span></h2>
+    <div class="graph">
+      <svg viewBox="0 -40 1240 330" aria-hidden="true">
+        <path class="ghost" d="M-400 60H1640"/><path class="ghost" d="M-130 60C-40 60 -40 200 60 200H470C600 200 570 60 696 60"/>
+        <path class="draw main" pathLength="1" d="M-400 60H1640"/>
+        <path class="draw branch" pathLength="1" d="M-130 60C-40 60 -40 200 60 200H470C600 200 570 60 696 60"/>
+        <path class="draw back" pathLength="1" d="M1014 44C996 -46 716 -46 698 38"/><path class="tip" d="M687 26L697 41L709 28"/>
+        <circle class="node" data-at=".18" cx="60" cy="200" r="10"/><circle class="node" data-at=".42" cx="378" cy="200" r="10"/><circle class="node hot" data-at=".6" cx="696" cy="60" r="10"/><circle class="node" data-at=".8" cx="1014" cy="60" r="10"/>
+      </svg>
+      <code class="chip" data-at=".2" style="left:0;top:81%">git push</code>
+      <code class="chip" data-at=".44" style="left:25.65%;top:81%">checkout.onslate.com</code>
+      <code class="chip" data-at=".62" style="left:51.3%;top:38.5%">zylker.com</code>
+      <code class="chip" data-at=".82" style="left:76.95%;top:38.5%">Rollback</code>
+    </div>
+    <ol class="ship-steps">
+      <li data-at=".16"><h3>Push</h3><p>Connect GitHub, GitLab, or Bitbucket. Or skip Git and upload a zip, or deploy from the CLI.</p></li>
+      <li data-at=".4"><h3>Preview</h3><p>Each deployment gets a unique address. Send it to anyone who needs to look before it ships.</p></li>
+      <li data-at=".64"><h3>Production</h3><p>Auto Deploy builds on every change. Map your own domain, with a free SSL certificate.</p></li>
+      <li data-at=".8"><h3>Roll back</h3><p>If a release goes wrong, return to the previous version from the console.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="compare" id="compare">
+  <div class="wrap">
+    <h2 class="lines"><span><i>Read the free plans</i></span><span><i>side by side.</i></span></h2>
+    <div class="scroller" tabindex="0" role="region" aria-label="Free plan comparison">
+    <table>
+      <thead><tr><td></td><th scope="col" class="us">Catalyst Slate</th><th scope="col">Vercel Hobby</th><th scope="col">Netlify Free</th><th scope="col">Render Hobby</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Sites that make money</th><td class="us">Allowed</td><td>Personal, non-commercial use only</td><td>Allowed</td><td>Aimed at personal projects</td></tr>
+        <tr><th scope="row">Bandwidth</th><td class="us">Free, always</td><td>100 GB a month</td><td>20 credits per GB, from 300 a month</td><td>5 GB, then $0.15 per GB</td></tr>
+        <tr><th scope="row">Team seats</th><td class="us">Unlimited</td><td>1</td><td>1</td><td>1</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p class="fine">From each provider's published plans, December 22, 2026.</p>
+  </div>
+</section>
+
+<section class="pricing" id="pricing">
+  <div class="wrap">
+    <div class="head"><h2 class="lines"><span><i>Pay for what you ship.</i></span><span><i>Nothing else.</i></span></h2>
+      <div class="presets" role="group" aria-label="Example projects"><button type="button" data-p="0" aria-pressed="true">Side project</button><button type="button" data-p="1" aria-pressed="false">Growing store</button><button type="button" data-p="2" aria-pressed="false">Launch day</button></div></div>
+    <div class="calc">
+      <div class="sliders" id="sliders"></div>
+      <aside class="receipt" aria-live="off">
+        <div class="cur" role="group" aria-label="Currency"><button type="button" data-c="usd" aria-pressed="true">USD</button><button type="button" data-c="inr" aria-pressed="false">INR</button></div>
+        <p>Your month on Slate</p>
+        <div class="total" id="total" role="status"></div>
+        <dl id="bill"></dl>
+        <a class="btn" href="https://catalyst.zoho.com/signup.html">Deploy on Slate</a>
+        <p class="fine" id="minNote"></p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="voices" id="voices">
+  <div class="wrap">
+    <blockquote><p id="quote"></p></blockquote>
+    <div class="people" id="people" role="group" aria-label="Customer stories"></div>
+  </div>
+</section>
+
+<section class="move">
+  <div class="wrap">
+    <h2 class="lines"><span><i>Built it by prompting?</i></span><span><i>Host it here.</i></span></h2>
+    <ul>
+      <li><a href="https://catalyst.zoho.com/solutions/deploy-lovable-app-on-slate.html"><b>Lovable</b><span>Deploy a Lovable app on Slate</span></a></li>
+      <li><a href="https://catalyst.zoho.com/solutions/deploy-bolt-app-on-slate.html"><b>Bolt.new</b><span>Deploy a Bolt.new app on Slate</span></a></li>
+      <li><a href="https://catalyst.zoho.com/solutions/deploy-v0-app-on-slate.html"><b>v0</b><span>Deploy a v0 app on Slate</span></a></li>
+    </ul>
+  </div>
+</section>
+
+<section class="end" id="end">
+  <div class="wrap">
+    <svg id="iso2" viewBox="-290 160 580 480" aria-hidden="true"></svg>
+    <h2 class="lines"><span><i>Everything you need,</i></span><span><i>on one clean Slate.</i></span></h2>
+    <p>The free tier renews every month. New accounts that add a card also get $250 in credits for six months.</p>
+    <a class="btn" href="https://catalyst.zoho.com/signup.html">Deploy on Slate</a>
+  </div>
+  <footer class="wrap">
+    <img src="resources/assets/logos/catalyst-dark.svg" width="116" height="33" alt="Catalyst by Zoho">
+    <div><h3>Slate</h3><a href="https://docs.catalyst.zoho.com/en/slate/help/introduction/">Documentation</a><a href="https://catalyst.zoho.com/pricing.html">Pricing</a><a href="https://catalyst.zoho.com/free-tier/">Free tier</a></div>
+    <div><h3>Agents</h3><a href="https://catalyst.zoho.com/catalyst-agent-skills.html">Agent Skills</a><a href="https://github.com/catalystbyzoho/agent-skills">GitHub</a><a href="https://catalyst.zoho.com/solutions/deploy-vibe-coded-apps.html">Vibe coded apps</a></div>
+    <div><h3>Company</h3><a href="https://catalyst.zoho.com/customers/">Customers</a><a href="https://catalyst.zoho.com/">Catalyst</a><a href="mailto:support@zohocatalyst.com">Support</a></div>
+    <small>© 2026, Zoho Corporation Pvt. Ltd. All rights reserved.</small>
+  </footer>
+</section>
+</main>
+<script src="stack.js"></script>
+<script src="main.js"></script>
+<script src="../page-switch.js?v=3" data-top="84"></script>
+</body>
+</html>

@@ -1,0 +1,488 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Catalyst Slate · Frontend hosting with the back end built in</title>
+<meta name="description" content="Push to Git, get a live URL and a preview for every branch. Catalyst Slate hosts any frontend framework with unlimited bandwidth, unlimited teammates, and a full back end in the same project.">
+<meta name="theme-color" content="#000000">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="preload" href="assets/fonts/Zoho_Puvi_Medium.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+
+<!-- icon sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-arrow" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 16 16"><rect x="5" y="5" width="8" height="8" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M3 10.5V4a1 1 0 011-1h6.5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 16 16"><rect x="3.5" y="7" width="9" height="6.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M5.5 7V5a2.5 2.5 0 015 0v2" fill="none" stroke="currentColor" stroke-width="1.4"/></symbol>
+    <symbol id="i-branch" viewBox="0 0 24 24"><circle cx="6" cy="5" r="2" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="6" cy="19" r="2" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="18" cy="8" r="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M6 7v10M18 10c0 4-6 3-12 7" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 12h17M12 3.5c2.5 2.6 3.5 5.4 3.5 8.5s-1 5.9-3.5 8.5c-2.5-2.6-3.5-5.4-3.5-8.5s1-5.9 3.5-8.5z" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M11 12l8-8M16 7l2.5 2.5M14 9l2 2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 3L5 13.5h6L10 21l8-10.5h-6L13 3z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 4l8.5 4.5L12 13 3.5 8.5 12 4z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M3.5 12.5L12 17l8.5-4.5M3.5 16.5L12 21l8.5-4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+    <symbol id="i-log" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 9l2.5 2.5L8 14M12.5 15H16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-stack" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="6" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="4" y="14" width="7" height="6" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="13" y="14" width="7" height="6" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+    <symbol id="i-window" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="15" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3 9h18" stroke="currentColor" stroke-width="1.5"/><circle cx="6" cy="6.8" r=".8" fill="currentColor"/><circle cx="8.6" cy="6.8" r=".8" fill="currentColor"/></symbol>
+    <symbol id="i-fn" viewBox="0 0 24 24"><path d="M9 4C6 4 7.5 11 4.5 12 7.5 13 6 20 9 20M15 4c3 0 1.5 7 4.5 8-3 1-1.5 8-4.5 8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-server" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="4" y="13" width="16" height="7" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="7.5" cy="7.5" r=".9" fill="currentColor"/><circle cx="7.5" cy="16.5" r=".9" fill="currentColor"/></symbol>
+    <symbol id="i-table" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M3.5 9.5h17M3.5 14h17M9.5 9.5V19" stroke="currentColor" stroke-width="1.5"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3.5h8l4 4V20a.5.5 0 01-.5.5h-11A.5.5 0 016 20V3.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M14 3.5V8h4M9 12h6M9 15.5h6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+    <symbol id="i-bucket" viewBox="0 0 24 24"><ellipse cx="12" cy="6.5" rx="7.5" ry="2.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M4.5 6.5l1.8 12c.2 1.2 2.7 2 5.7 2s5.5-.8 5.7-2l1.8-12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+    <symbol id="i-zap" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 12h2.5l1.5-3 2 6 1.5-3H16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+    <symbol id="i-signal" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2" fill="currentColor"/><path d="M7.8 7.8a6 6 0 000 8.4M16.2 7.8a6 6 0 010 8.4M5 5a10 10 0 000 14M19 5a10 10 0 010 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3.5l1.9 5.1 5.1 1.9-5.1 1.9L12 17.5l-1.9-5.1L5 10.5l5.1-1.9L12 3.5zM18.5 16l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
+    <symbol id="i-browser" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M7 15l2.5-3 2 2 3-4L17 15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-rocket" viewBox="0 0 24 24"><path d="M14.5 4.5c2.5-1 4.5-1 5-.5s.5 2.5-.5 5c-1 2.4-3.4 5-6.5 6.5L9 12c1.5-3.1 4.1-5.5 5.5-7.5z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M9 12l-3-.5L4 13.5l4 1M12.5 15.5l.5 3-2 2-1-4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><circle cx="15.5" cy="8.5" r="1.4" fill="currentColor"/></symbol>
+    <symbol id="i-git" viewBox="0 0 24 24"><path d="M12 3.5a8.5 8.5 0 00-2.7 16.6c.4.1.6-.2.6-.4v-1.5c-2.4.5-2.9-1-2.9-1-.4-1-1-1.3-1-1.3-.8-.5.1-.5.1-.5.9.1 1.3.9 1.3.9.8 1.3 2 1 2.5.7.1-.6.3-1 .6-1.2-1.9-.2-3.9-1-3.9-4.2 0-.9.3-1.7.9-2.3-.1-.2-.4-1.1.1-2.3 0 0 .7-.2 2.3.9a8 8 0 014.2 0c1.6-1.1 2.3-.9 2.3-.9.5 1.2.2 2.1.1 2.3.6.6.9 1.4.9 2.3 0 3.3-2 4-3.9 4.2.3.3.6.8.6 1.6v2.4c0 .2.2.5.6.4A8.5 8.5 0 0012 3.5z" fill="currentColor"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 15V4.5M7.5 9L12 4.5 16.5 9M4.5 15v3.5a1.5 1.5 0 001.5 1.5h12a1.5 1.5 0 001.5-1.5V15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+
+<header class="nav" id="nav">
+  <span class="progress" id="progress" aria-hidden="true"></span>
+  <div class="wrap nav-inner">
+    <a class="brand" href="#" aria-label="Catalyst Slate home">
+      <img src="assets/logo-catalyst.svg" alt="Catalyst by Zoho" width="92" height="26">
+      <span class="product">Slate</span>
+    </a>
+    <nav class="nav-links" aria-label="Page sections">
+      <a href="#workflow">Workflow</a>
+      <a href="#fullstack">Full stack</a>
+      <a href="#regions">Regions</a>
+      <a href="#pricing">Pricing</a>
+      <a href="https://docs.catalyst.zoho.com/en/slate/">Docs</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="signin" href="https://catalyst.zoho.com/signup.html">Sign in</a>
+      <a class="btn btn-primary btn-sm" href="https://catalyst.zoho.com/signup.html">Deploy free</a>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <a class="hero-badge" href="#agents" data-reveal>
+        <span class="tag">New</span> Deploy straight from your coding agent
+      </a>
+      <h1 data-reveal style="--d:80ms">Ship your frontend.<br>The back end is <span class="lit">already&nbsp;here.</span></h1>
+      <p class="lede" data-reveal style="--d:160ms">Push to Git and get a live URL, with a preview for every branch. Database, auth, storage and AI run in the same Catalyst project, so there's nothing else to sign up for.</p>
+      <div class="hero-ctas" data-reveal style="--d:240ms">
+        <a class="btn btn-primary" href="https://catalyst.zoho.com/signup.html">Deploy free <svg><use href="#i-arrow"/></svg></a>
+        <a class="btn btn-ghost" href="https://docs.catalyst.zoho.com/en/slate/">Read the docs</a>
+      </div>
+      <div class="agent-prompt" id="agents" data-reveal style="--d:320ms">
+        <span class="label">Agent prompt</span>
+        <code id="agent-text">Deploy this repo to Catalyst Slate: run catalyst slate:create, then catalyst deploy slate</code>
+        <button type="button" id="copy-agent" aria-label="Copy prompt for your coding agent"><svg><use href="#i-copy"/></svg><span>Copy</span></button>
+      </div>
+      <ul class="clean hero-facts" data-reveal style="--d:400ms">
+        <li><svg><use href="#i-check"/></svg>Unlimited bandwidth</li>
+        <li><svg><use href="#i-check"/></svg>Unlimited teammates</li>
+        <li><svg><use href="#i-check"/></svg>Commercial use on the free plan</li>
+      </ul>
+    </div>
+
+    <div class="hero-art" id="hero-art" data-reveal style="--d:200ms">
+      <svg class="iso" id="hero-iso" viewBox="-262 -150 700 435" role="img" aria-label="A frontend on Slate connected by light to a function, a Data Store table and a Stratus file bucket"></svg>
+      <div class="iso-tip" id="iso-tip" role="tooltip"></div>
+      <div class="deploy-log" aria-hidden="true">
+        <div class="bar"><i></i><i></i><i></i><span>slate · deploy</span></div>
+        <div class="body" id="log"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COMPAT ============ -->
+<section class="compat" aria-labelledby="compat-h">
+  <div class="wrap">
+    <div class="compat-head" data-reveal>
+      <h2 id="compat-h" class="eyebrow" style="font-weight:400">Works with what you already use</h2>
+      <p>11 frameworks, static sites, and apps built with AI tools.</p>
+    </div>
+  </div>
+  <div class="marquee" data-reveal style="--d:100ms">
+    <div class="marquee-track" id="mq-1"></div>
+  </div>
+  <div class="marquee rev" data-reveal style="--d:180ms">
+    <div class="marquee-track" id="mq-2"></div>
+  </div>
+</section>
+
+<!-- ============ WORKFLOW ============ -->
+<section class="block" id="workflow">
+  <div class="wrap">
+    <div class="sec-head center" data-reveal>
+      <span class="eyebrow">Deploy workflow</span>
+      <h2 class="split">Three steps from repository to <span class="lit">live.</span></h2>
+      <p class="lede">Connect once. After that, every push becomes a deployment you can open, share and promote.</p>
+    </div>
+
+    <ol class="clean rail" id="rail" aria-hidden="true">
+      <li class="rail-node" data-i="0"><span class="rn-ic"><svg><use href="#i-branch"/></svg></span><span class="rn-t">01 · Connect</span></li>
+      <li class="rail-node" data-i="1"><span class="rn-ic"><svg><use href="#i-eye"/></svg></span><span class="rn-t">02 · Preview</span></li>
+      <li class="rail-node" data-i="2"><span class="rn-ic"><svg><use href="#i-rocket"/></svg></span><span class="rn-t">03 · Ship</span></li>
+      <span class="rail-line"><span class="rail-fill" id="rail-fill"></span></span>
+    </ol>
+
+    <div class="steps">
+      <article class="step spot" data-step data-i="0" data-reveal>
+        <div class="step-ui">
+          <div class="build">
+            <div class="ui-label"><span>Import repository</span><span class="prov"><svg><use href="#i-git"/></svg>GitHub</span></div>
+            <div class="ui-card">
+              <div class="ui-row"><span class="ic"><svg><use href="#i-branch"/></svg></span>acme/marketing-site<span class="meta">Astro</span></div>
+              <div class="ui-row sel"><span class="ic"><svg><use href="#i-branch"/></svg></span>acme/storefront<span class="meta">Next.js</span><span class="cursor" aria-hidden="true"></span></div>
+              <div class="ui-row"><span class="ic"><svg><use href="#i-branch"/></svg></span>acme/admin-panel<span class="meta">React</span></div>
+            </div>
+            <div class="ui-card" style="margin-top:10px"><div class="ui-row">Deploy on every push<span class="toggle" aria-hidden="true"></span></div></div>
+          </div>
+        </div>
+        <div class="step-copy" data-n="1">
+          <h3>Connect a repository</h3>
+          <p>GitHub, GitLab or Bitbucket, public or private. Or upload a zip, or deploy from the Catalyst CLI.</p>
+        </div>
+      </article>
+
+      <article class="step spot" data-step data-i="1" data-reveal style="--d:120ms">
+        <div class="step-ui">
+          <div class="build">
+            <div class="pr-head"><span class="num">#42</span>Redesign checkout<span class="state">open</span></div>
+            <div class="bot">
+              <span class="av"><span></span></span>
+              <div class="bubble ui-card">
+                <b>Preview ready</b>
+                <div class="prev-url"><span class="dot"></span>checkout-redesign.acme.onslate.com</div>
+                <div class="checks"><span>Build</span><span>Deploy</span><span>Cache</span></div>
+              </div>
+            </div>
+            <div class="branches"><span class="br">main</span><span class="br-line"></span><span class="br on">feat/checkout</span></div>
+          </div>
+        </div>
+        <div class="step-copy" data-n="2">
+          <h3>Preview every branch</h3>
+          <p>Each push to a branch or pull request gets its own URL, live until you delete it. Share it with anyone.</p>
+        </div>
+      </article>
+
+      <article class="step spot" data-step data-i="2" data-reveal style="--d:240ms">
+        <div class="step-ui">
+          <div class="build">
+            <div class="ui-label"><span>Deployments</span><span>storefront</span></div>
+            <div class="ui-card deps" id="deps">
+              <div class="ui-row dep-row" data-dep="0"><span class="sha">8f3c2a1</span><span class="msg">Add pricing page</span><button type="button" class="badge prod" tabindex="-1">Production</button></div>
+              <div class="ui-row dep-row" data-dep="1"><span class="sha">c41d09e</span><span class="msg">Fix cart total</span><button type="button" class="badge rb">Roll back</button></div>
+              <div class="ui-row dep-row" data-dep="2"><span class="sha">2b7e6f0</span><span class="msg">Upgrade to Next 15</span><button type="button" class="badge rb">Roll back</button></div>
+              <div class="ui-row dep-row" data-dep="3"><span class="sha">9a0f3c4</span><span class="msg">Initial deploy</span><button type="button" class="badge rb">Roll back</button></div>
+            </div>
+          </div>
+        </div>
+        <div class="step-copy" data-n="3">
+          <h3>Promote or roll back</h3>
+          <p>Every build stays in your deployment history. Go back to any of them in one click. Try it above.</p>
+        </div>
+      </article>
+    </div>
+
+    <div class="bento">
+      <article class="bc bc-2 spot" data-reveal>
+        <div class="bc-art art-domain" aria-hidden="true">
+          <div class="dom-row">
+            <div class="url-pill"><span class="dot"></span><span class="mono">acme-store.onslate.com</span></div>
+            <div class="dom-link"><span class="dom-pulse"></span></div>
+            <div class="url-pill custom"><svg class="lk"><use href="#i-lock"/></svg><span class="mono" id="dom-typed">shop.acme.com</span><span class="ssl">SSL</span></div>
+          </div>
+          <div class="dns"><span class="k">CNAME</span><span>shop</span><span class="arr">→</span><span>acme-store.onslate.com</span><span class="ok">Verified</span></div>
+        </div>
+        <div class="bc-copy"><span class="bc-ic"><svg><use href="#i-globe"/></svg></span><div><h3>Custom domains, free SSL</h3><p>Point your domain with a CNAME. Certificates are issued and renewed for you.</p></div></div>
+      </article>
+
+      <article class="bc spot" data-reveal style="--d:80ms">
+        <div class="bc-art art-env">
+          <div class="seg" role="tablist" aria-label="Environment">
+            <button type="button" role="tab" aria-selected="true" data-env="dev">Development</button>
+            <button type="button" role="tab" aria-selected="false" data-env="prod">Production</button>
+            <span class="seg-thumb"></span>
+          </div>
+          <div class="env-rows mono" id="env-rows" aria-hidden="true">
+            <div><span class="k">API_BASE</span><span class="v" data-dev="dev.acme.app" data-prod="api.acme.com">dev.acme.app</span></div>
+            <div><span class="k">STRIPE_KEY</span><span class="v mask">••••••••••</span></div>
+            <div><span class="k">LOG_LEVEL</span><span class="v" data-dev="debug" data-prod="warn">debug</span></div>
+          </div>
+        </div>
+        <div class="bc-copy"><span class="bc-ic"><svg><use href="#i-key"/></svg></span><div><h3>Encrypted environment variables</h3><p>Separate values for development and production.</p></div></div>
+      </article>
+
+      <article class="bc spot" data-reveal style="--d:160ms">
+        <div class="bc-art art-cache" aria-hidden="true">
+          <div class="cache-lane">
+            <span class="node user"><svg><use href="#i-user"/></svg></span>
+            <span class="lane"><i></i><i></i><i></i></span>
+            <span class="node edge"><svg><use href="#i-bolt"/></svg><span class="ring"></span><span class="ring r2"></span></span>
+            <span class="lane faint"></span>
+            <span class="node origin"><svg><use href="#i-server"/></svg></span>
+          </div>
+          <div class="hit-row"><span class="hit">HIT</span><span class="hit">HIT</span><span class="hit miss">MISS</span><span class="hit">HIT</span><span class="hit">HIT</span></div>
+        </div>
+        <div class="bc-copy"><span class="bc-ic"><svg><use href="#i-bolt"/></svg></span><div><h3>Edge caching on by default</h3><p>Static assets are served from the edge. Turn it off per deployment.</p></div></div>
+      </article>
+
+      <article class="bc spot" data-reveal>
+        <div class="bc-art art-ssr">
+          <div class="page-frame" aria-hidden="true">
+            <div class="pf-bar"><i></i><i></i><i></i><span class="mono">/products/desk</span></div>
+            <div class="pf-body"><span class="sk w60"></span><span class="sk w40"></span><span class="sk blk"></span><span class="isr mono">ISR · regenerated</span></div>
+          </div>
+          <div class="mem" role="radiogroup" aria-label="Memory">
+            <button type="button" role="radio" aria-checked="false">128</button><button type="button" role="radio" aria-checked="true">256</button><button type="button" role="radio" aria-checked="false">512</button><button type="button" role="radio" aria-checked="false">1024</button><button type="button" role="radio" aria-checked="false">2048</button><span class="mono u">MB</span>
+          </div>
+        </div>
+        <div class="bc-copy"><span class="bc-ic"><svg><use href="#i-layers"/></svg></span><div><h3>Next.js SSR and ISR</h3><p>Server rendering and incremental regeneration, with memory up to 2 GB.</p></div></div>
+      </article>
+
+      <article class="bc spot" data-reveal style="--d:80ms">
+        <div class="bc-art art-logs" aria-hidden="true">
+          <div class="term mono"><div class="term-roll" id="term-roll"></div></div>
+        </div>
+        <div class="bc-copy"><span class="bc-ic"><svg><use href="#i-log"/></svg></span><div><h3>Build logs and history</h3><p>See exactly what ran, and redeploy the latest commit to fix a failed build.</p></div></div>
+      </article>
+
+      <article class="bc bc-2 spot" data-reveal style="--d:160ms">
+        <div class="bc-art art-multi" aria-hidden="true">
+          <svg class="multi-svg" viewBox="0 0 560 170" preserveAspectRatio="xMidYMid meet" id="multi-svg"></svg>
+        </div>
+        <div class="bc-copy"><span class="bc-ic"><svg><use href="#i-stack"/></svg></span><div><h3>Several frontends, one project</h3><p>Host your site, your app and your admin panel side by side, all sharing one back end.</p></div></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FULL STACK ============ -->
+<section class="block" id="fullstack">
+  <div class="wrap fs">
+    <div class="fs-left">
+      <div class="sec-head" data-reveal style="margin-bottom:36px">
+        <span class="eyebrow">Full stack</span>
+        <h2 class="split">One project, from the page to the <span class="lit">database.</span></h2>
+        <p class="lede">The back end is already running next to your frontend. Pick a service to see how your app talks to it.</p>
+      </div>
+      <div class="svc-list" role="tablist" aria-label="Catalyst services" id="svc-list" data-reveal style="--d:100ms"></div>
+      <p class="svc-more" data-reveal style="--d:160ms">Also in every project: AppSail, NoSQL, Cache, Job Scheduling, Signals, QuickML and SmartBrowz.</p>
+    </div>
+    <div class="fs-right" data-reveal style="--d:120ms">
+      <div class="flow" id="flow" aria-hidden="true">
+        <span class="fchip"><svg><use href="#i-window"/></svg>Slate frontend</span>
+        <span class="fline"><i></i></span>
+        <span class="fchip hot" id="flow-target"><svg><use href="#i-fn"/></svg><span>Functions</span></span>
+      </div>
+      <div class="code">
+        <div class="code-head"><span class="dots"><i></i><i></i><i></i></span><span class="mono" id="code-file">app/orders/page.tsx</span><button type="button" class="code-copy" id="code-copy" aria-label="Copy code"><svg><use href="#i-copy"/></svg></button></div>
+        <pre class="code-pre" id="code-pre"></pre>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COMPARE ============ -->
+<section class="block" id="compare">
+  <div class="wrap">
+    <div class="sec-head center" data-reveal>
+      <span class="eyebrow">Free plan</span>
+      <h2>Free enough to build a business on.</h2>
+      <p class="lede">Bandwidth and teammates cost nothing, and you can charge for what you host on the free plan.</p>
+    </div>
+    <div class="compare-wrap" data-reveal>
+      <table class="compare">
+        <thead>
+          <tr><th scope="col"><span class="sr-only"></span></th><th scope="col" class="us">Catalyst Slate</th><th scope="col">Vercel Hobby</th><th scope="col">Netlify Free</th><th scope="col">Render Hobby</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">Bandwidth</th><td class="us">Unlimited</td><td>100 GB</td><td>Credit-based<small>about 15 GB if spent only on bandwidth</small></td><td>5 GB</td></tr>
+          <tr><th scope="row">Team seats</th><td class="us">Unlimited</td><td>1</td><td>1</td><td>1</td></tr>
+          <tr><th scope="row">Commercial use on the free plan</th><td class="us"><span class="yes">Allowed</span></td><td><span class="no">Personal use only</span></td><td><span class="yes">Allowed</span></td><td>For personal projects<small>per plan description</small></td></tr>
+          <tr><th scope="row">Back end in the same platform</th><td class="us">Functions, SQL and NoSQL, auth, storage, AI</td><td>Through marketplace partners</td><td>Functions; data through partners</td><td>Services and Postgres</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="fineprint">Based on each provider's public pricing page and terms, December 2026. Plans change; check the providers' sites for current details.</p>
+  </div>
+</section>
+
+<!-- ============ REGIONS ============ -->
+<section class="block" id="regions">
+  <div class="wrap">
+    <div class="sec-head split" data-reveal>
+      <div>
+        <span class="eyebrow">Data residency</span>
+        <h2 class="split">Host where your users' data has to <span class="lit">stay.</span></h2>
+      </div>
+      <p class="lede">Catalyst runs in seven data centers. Your frontend, functions and data live together in your account's region. Pick one on the map.</p>
+    </div>
+    <div class="map-wrap" id="map-wrap" data-reveal style="--d:100ms">
+      <canvas id="map" aria-hidden="true"></canvas>
+      <div class="pins" id="pins"></div>
+      <div class="map-card" id="map-card" aria-live="polite">
+        <span class="mc-eyebrow mono">Selected region</span>
+        <b id="mc-name">India</b>
+        <span class="mc-dom mono" id="mc-dom">onslate.in</span>
+        <p id="mc-text">Frontend, functions and data are all served from India.</p>
+        <div class="mc-stack mono"><span>Slate</span><span>Functions</span><span>Data Store</span><span>Stratus</span></div>
+      </div>
+      <div class="map-legend mono" aria-hidden="true"><span><i class="lg-dc"></i>Catalyst data center</span><span><i class="lg-req"></i>Requests served in region</span></div>
+    </div>
+    <div class="region-chips" id="region-chips" role="tablist" aria-label="Regions"></div>
+  </div>
+</section>
+
+<!-- ============ USE CASES ============ -->
+<section class="block" id="usecases">
+  <div class="wrap">
+    <div class="sec-head" data-reveal>
+      <span class="eyebrow">Built on your business</span>
+      <h2>Put a frontend on your Zoho data.</h2>
+      <p class="lede">Pull records from Zoho CRM, Books and Desk through Catalyst Connections, and give customers, partners and teams an app of their own.</p>
+    </div>
+    <div class="cases" id="cases">
+      <div class="case-tabs" role="tablist" aria-label="Use cases" data-reveal></div>
+      <div class="app-window" data-reveal style="--d:120ms" aria-live="polite">
+        <div class="app-bar"><i></i><i></i><i></i><span class="addr"><svg><use href="#i-lock"/></svg><span id="app-url">portal.acme.com</span></span></div>
+        <div class="app-body">
+          <div class="app-side" id="app-side"></div>
+          <div class="app-main swap" id="app-main"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRICING ============ -->
+<section class="block" id="pricing">
+  <div class="wrap">
+    <div class="pricing" data-reveal>
+      <div class="price-top">
+        <div>
+          <span class="eyebrow">Pricing</span>
+          <h2 style="margin-top:18px">Pay for what you ship. Nothing else.</h2>
+          <p class="lede">Every month starts with a free tier. After that you pay per use, with no seats and no bandwidth line on the bill.</p>
+        </div>
+        <div class="hero-ctas">
+          <a class="btn btn-primary" href="https://catalyst.zoho.com/signup.html">Start free <svg><use href="#i-arrow"/></svg></a>
+          <a class="btn btn-ghost" href="https://catalyst.zoho.com/pricing.html">Estimate your bill</a>
+        </div>
+      </div>
+      <div class="price-grid">
+        <div class="price-cell"><div class="v lit">Unlimited</div><div class="k">Bandwidth</div><span class="tag">$0, always</span></div>
+        <div class="price-cell"><div class="v lit">Unlimited</div><div class="k">Teammates and collaborators</div><span class="tag">No per-seat pricing</span></div>
+        <div class="price-cell"><div class="v" data-count="300000">300,000</div><div class="k">CDN and origin requests a month</div><span class="tag">then $4 per million</span></div>
+        <div class="price-cell"><div class="v" data-count="500">500 MB</div><div class="k">CDN storage</div><span class="tag">then $0.10 per GB</span></div>
+        <div class="price-cell"><div class="v" data-count="25000">25,000</div><div class="k">GB-seconds of function time</div><span class="tag">then $0.00016 per GB-s</span></div>
+        <div class="price-cell"><div class="v" data-count="100000">100,000</div><div class="k">ISR reads a month</div><span class="tag">then $0.30 per million</span></div>
+      </div>
+      <div class="price-note">Every Catalyst account also gets $5 of free credit each month, with no card required. Once a project goes past the free tier on pay-as-you-go, a $5 monthly minimum applies to it.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROOF ============ -->
+<section class="block" id="proof">
+  <div class="wrap">
+    <figure class="quote" data-reveal style="margin:0 auto">
+      <blockquote>With Catalyst, developers can leverage the platform's agent skills, MCP server, and built-in orchestration capabilities to deploy fully functional deterministic applications on the world-class Catalyst PaaS.</blockquote>
+      <figcaption><cite>Jason Bloomberg<span>Managing Director, Intellyx</span></cite></figcaption>
+    </figure>
+    <div class="voices" data-reveal style="--d:120ms" aria-label="Organisations featured in Catalyst stories">
+      <span>Intellyx</span><span>Info-Tech Research Group</span><span>Eternia by Hindalco</span><span>Map Communications</span><span>Wanas Apps</span><span>Mobile XL</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MIGRATE ============ -->
+<section class="block" id="migrate">
+  <div class="wrap">
+    <div class="sec-head split" data-reveal>
+      <div>
+        <span class="eyebrow">Switching</span>
+        <h2>Moving from somewhere else?</h2>
+      </div>
+      <p class="lede">Step-by-step guides for the platforms and AI builders people most often move from.</p>
+    </div>
+    <div class="migrate">
+      <a class="mig" href="#" data-reveal><div><span class="from">From</span><b>Vercel</b></div><span class="go">Read the guide <svg><use href="#i-arrow"/></svg></span></a>
+      <a class="mig" href="#" data-reveal style="--d:60ms"><div><span class="from">From</span><b>Netlify</b></div><span class="go">Read the guide <svg><use href="#i-arrow"/></svg></span></a>
+      <a class="mig" href="#" data-reveal style="--d:120ms"><div><span class="from">From</span><b>Lovable</b></div><span class="go">Read the guide <svg><use href="#i-arrow"/></svg></span></a>
+      <a class="mig" href="#" data-reveal style="--d:180ms"><div><span class="from">From</span><b>Bolt.new</b></div><span class="go">Read the guide <svg><use href="#i-arrow"/></svg></span></a>
+      <a class="mig" href="#" data-reveal style="--d:240ms"><div><span class="from">From</span><b>v0</b></div><span class="go">Read the guide <svg><use href="#i-arrow"/></svg></span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="block" id="faq">
+  <div class="wrap faq-grid">
+    <div class="sec-head" style="margin-bottom:0" data-reveal>
+      <span class="eyebrow">FAQ</span>
+      <h2>Questions developers ask first.</h2>
+      <p class="lede">More in the <a href="https://docs.catalyst.zoho.com/en/slate/" style="color:var(--text);text-decoration:underline;text-underline-offset:3px">Slate docs</a>.</p>
+    </div>
+    <div class="faq" data-reveal style="--d:100ms">
+      <details open><summary>Which frameworks does Slate support?<span class="pm"></span></summary><div class="ans">Next.js, React, Vue, Nuxt, Angular, Svelte, Astro, SolidJS, Preact, Vite and plain static sites, plus Zoho's own Slyte. Slate detects the framework and its build output for you.</div></details>
+      <details><summary>Can I use the free plan for a commercial project?<span class="pm"></span></summary><div class="ans">Yes. Slate doesn't restrict monetization on any plan, including the free tier.</div></details>
+      <details><summary>What happens when I go past the free tier?<span class="pm"></span></summary><div class="ans">You pay per use for whatever goes over: build time, storage, requests and function time. Bandwidth stays free. A $5 monthly minimum applies to each project that exceeds the free tier on pay-as-you-go, so delete projects you no longer use.</div></details>
+      <details><summary>How does my frontend call Catalyst Functions?<span class="pm"></span></summary><div class="ans">Call the function's full URL, for example <code>https://&lt;project&gt;.catalystserverless.com/server/orders/execute</code>, and add your Slate domain to Authorized Domains in the Authentication settings. Catalyst adds the CORS headers for you.</div></details>
+      <details><summary>Can I use my own domain?<span class="pm"></span></summary><div class="ans">Yes. Add a CNAME record, and Slate issues a free SSL certificate that renews automatically.</div></details>
+      <details><summary>Does Slate support server-side rendering?<span class="pm"></span></summary><div class="ans">Yes, for Next.js, including incremental static regeneration. You can set memory per deployment from 128 MB to 2 GB.</div></details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FINAL ============ -->
+<section class="final">
+  <svg class="final-art" id="final-art" viewBox="0 0 1440 620" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+  <div class="wrap inner">
+    <div class="urlbar" data-reveal aria-hidden="true"><svg class="lock"><use href="#i-lock"/></svg><span class="typed" id="typed"></span><span class="caret"></span></div>
+    <h2 data-reveal style="--d:100ms">Give your app a <span class="lit">home</span> today.</h2>
+    <p class="lede" data-reveal style="--d:180ms">Connect a repository, push, and share the link. The back end is waiting in the same project when you need it.</p>
+    <div class="hero-ctas" data-reveal style="--d:260ms">
+      <a class="btn btn-primary" href="https://catalyst.zoho.com/signup.html">Deploy free <svg><use href="#i-arrow"/></svg></a>
+      <a class="btn btn-ghost" href="https://catalyst.zoho.com/contact.html">Talk to sales</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a class="brand" href="#"><img src="assets/logo-catalyst.svg" alt="Catalyst by Zoho" width="85" height="24"><span class="product">Slate</span></a>
+        <p class="tag">Frontend hosting with the back end built in.</p>
+      </div>
+      <div><h4>Product</h4><ul><li><a href="#workflow">Slate</a></li><li><a href="#fullstack">Functions</a></li><li><a href="#fullstack">Data Store</a></li><li><a href="#pricing">Pricing</a></li></ul></div>
+      <div><h4>Developers</h4><ul><li><a href="https://docs.catalyst.zoho.com/en/slate/">Docs</a></li><li><a href="https://docs.catalyst.zoho.com/en/cli/">CLI</a></li><li><a href="#agents">Agent prompt</a></li><li><a href="#faq">FAQ</a></li></ul></div>
+      <div><h4>Company</h4><ul><li><a href="https://www.zoho.com/">Zoho</a></li><li><a href="https://www.zoho.com/privacy.html">Privacy</a></li><li><a href="https://www.zoho.com/terms.html">Terms</a></li><li><a href="https://catalyst.zoho.com/customers/">Customer stories</a></li></ul></div>
+    </div>
+    <div class="foot-base"><span>© 2026 Zoho Corporation Pvt. Ltd.</span><span>Prices in USD. Local taxes may apply.</span></div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status"></div>
+<script src="assets/world-data.js"></script>
+<script src="main.js"></script>
+<script src="../page-switch.js?v=3" data-top="84"></script>
+</body>
+</html>
