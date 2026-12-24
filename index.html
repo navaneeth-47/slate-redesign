@@ -3,34 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Slate redesign versions</title>
-<meta name="description" content="Three versions of the Catalyst Slate landing page redesign.">
-<style>
-  :root { --bg: #f4f4f2; --card: #fff; --ink: #141518; --muted: #5b5e64; --line: rgba(20, 21, 24, 0.1); --accent: #3d5afe; }
-  @media (prefers-color-scheme: dark) { :root { --bg: #0f1013; --card: #17181c; --ink: #f2f2f0; --muted: #9a9da3; --line: rgba(255, 255, 255, 0.1); --accent: #8c9eff; } }
-  * { box-sizing: border-box; margin: 0; }
-  body { min-height: 100vh; display: grid; place-items: center; padding: 48px 16px; background: var(--bg); color: var(--ink); font: 16px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
-  main { width: 100%; max-width: 880px; }
-  h1 { font-size: clamp(28px, 5vw, 40px); line-height: 1.1; letter-spacing: -0.02em; }
-  p.lead { margin-top: 10px; color: var(--muted); }
-  ol { list-style: none; padding: 0; margin-top: 32px; display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
-  a { display: block; height: 100%; padding: 22px; border-radius: 16px; background: var(--card); border: 1px solid var(--line); color: inherit; text-decoration: none; transition: border-color 0.2s, transform 0.2s; }
-  a:hover { border-color: var(--accent); transform: translateY(-2px); }
-  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-  .n { font: 500 12px/1 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--muted); }
-  h2 { margin-top: 10px; font-size: 20px; }
-  a p { margin-top: 6px; font-size: 14px; color: var(--muted); }
-</style>
+<title>Catalyst Slate</title>
+<!-- The root opens v1, the dark Catalyst page. The page version switcher on it leads to v2 and v3. -->
+<meta http-equiv="refresh" content="0; url=site/">
+<link rel="canonical" href="site/">
+<script>location.replace('site/' + location.search + location.hash);</script>
+<style>body { margin: 0; background: #000; color: #9a9da3; font: 16px/1.5 system-ui, sans-serif; display: grid; place-items: center; min-height: 100vh; } a { color: #fff; }</style>
 </head>
 <body>
-<main>
-  <h1>Catalyst Slate redesign</h1>
-  <p class="lead">Three versions of the landing page. Each one has a page version switcher at the top right.</p>
-  <ol>
-    <li><a href="site/"><span class="n">v1</span><h2>Dark</h2><p>The original dark Catalyst design.</p></a></li>
-    <li><a href="porcelain/"><span class="n">v2</span><h2>Porcelain</h2><p>Light page with bead-sculpture 3D scenes.</p></a></li>
-    <li><a href="elyx/"><span class="n">v3</span><h2>Elyx</h2><p>The Elyx design, built from its HTML prototype.</p></a></li>
-  </ol>
-</main>
+<p>Opening <a href="site/">Catalyst Slate</a>…</p>
 </body>
 </html>
