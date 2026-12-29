@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catalyst Slate · The backend is one layer down</title>
+<meta name="description" content="Slate hosts your frontend. Authentication, Functions, Data Store, Stratus and Zia sit one layer down, in the same project.">
+<meta name="theme-color" content="#0A0B0D">
+<link rel="stylesheet" href="style.css?v=10">
+<script>document.documentElement.classList.add('js');</script>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.164.1/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.164.1/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<header class="nav">
+  <div class="nav-in">
+    <a class="brand" href="https://catalyst.zoho.com/"><img src="../site/assets/logo-catalyst.svg" width="92" height="26" alt="Catalyst by Zoho"><span>Slate</span></a>
+    <nav aria-label="Main"><a href="https://docs.catalyst.zoho.com/en/slate/help/introduction/">Product</a><a href="https://docs.catalyst.zoho.com/en/slate/help/introduction/">Frameworks</a><a href="https://catalyst.zoho.com/pricing.html">Pricing</a><a href="https://docs.catalyst.zoho.com/en/slate/help/introduction/">Docs</a></nav>
+    <div class="nav-cta"><a class="ghost sm" href="https://catalyst.zoho.com/signup.html">Sign in</a><a class="solid sm" href="https://catalyst.zoho.com/signup.html">Start free</a></div>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="stack">
+  <div class="pin">
+    <div class="studio" aria-hidden="true"></div>
+    <div class="grid">
+      <div class="copy">
+        <p class="eyebrow"><i></i>Catalyst Slate · frontend hosting</p>
+        <h1>The backend is<br><span>one layer down.</span></h1>
+        <ol id="layers"></ol>
+        <div class="ctas"><a class="solid" href="https://catalyst.zoho.com/signup.html">Start deploying</a><a class="ghost" href="https://docs.catalyst.zoho.com/en/slate/help/introduction/">Read the docs</a></div>
+      </div>
+      <div class="stage">
+        <canvas id="gl" aria-hidden="true"></canvas>
+        <!-- callouts pinned to the selected layer's corners (positioned from the 3D scene each frame) -->
+        <svg class="leaders" aria-hidden="true"><line id="lnR"/><line id="lnL"/><circle id="dotR" r="3.5"/><circle id="dotL" r="3.5"/></svg>
+        <aside class="co co-r" id="coR" aria-live="polite"></aside>
+        <aside class="co co-l" id="coL" aria-hidden="true"></aside>
+        <p class="hint" aria-hidden="true"><span></span>Scroll through the stack · drag to turn it, click to reset</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<script type="module" src="main.js?v=25"></script>
+<script src="../page-switch.js?v=11" data-top="84"></script>
+</body>
+</html>

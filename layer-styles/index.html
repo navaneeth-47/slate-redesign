@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Layer stack styles</title>
+<style>
+@font-face{font-family:Puvi;src:url("../site/assets/fonts/Zoho_Puvi_Regular.woff2") format("woff2");font-weight:400}
+@font-face{font-family:Puvi;src:url("../site/assets/fonts/Zoho_Puvi_Medium.woff2") format("woff2");font-weight:500}
+@font-face{font-family:Puvi;src:url("../site/assets/fonts/Zoho_Puvi_Semibold.woff2") format("woff2");font-weight:600}
+*{box-sizing:border-box;margin:0}
+body{width:1440px;height:900px;overflow:hidden;font-family:Puvi,system-ui,sans-serif;position:relative}
+.nav{position:absolute;inset:0 0 auto;height:76px;display:flex;align-items:center;gap:36px;padding:0 100px;z-index:3}
+.nav b{font-size:20px;font-weight:600}.nav b em{font-style:normal;font-weight:500;margin-left:10px;padding-left:10px;border-left:1px solid currentColor;opacity:.75;font-size:15px}
+.nav nav{flex:1;display:flex;justify-content:center;gap:30px;font-size:14.5px}
+.nav .cta{padding:10px 16px;border-radius:10px;font-size:14px;font-weight:500}
+.grid{position:absolute;inset:76px 100px 0;display:grid;grid-template-columns:520px 1fr;align-items:center;gap:40px}
+.eyebrow{font-size:13px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:18px}
+h1{font-size:64px;line-height:1.02;letter-spacing:-.035em;font-weight:600;margin-bottom:34px}
+ol{list-style:none;padding:0}
+li{padding:14px 0;border-top:1px solid}
+li:last-child{border-bottom:1px solid}
+li b{display:block;font-size:21px;font-weight:600;letter-spacing:-.01em}
+li p{display:none;font-size:16px;line-height:1.5;margin-top:8px;max-width:440px}
+li.on p{display:block}
+svg#iso{width:100%;height:820px;overflow:visible}
+.tag{position:absolute;right:24px;bottom:18px;font:12px ui-monospace,Menlo,monospace;opacity:.6;z-index:3}
+
+/* 1 · frosted glass */
+.s1{background:radial-gradient(60% 70% at 72% 50%,#1B1F45 0%,#0A0C1C 55%,#05060B 100%);color:#fff}
+.s1 .nav .cta{background:#fff;color:#0A0C1C}.s1 nav{color:#A5A8C8}.s1 .eyebrow{color:#9B8CFF}
+.s1 h1 span{background:linear-gradient(90deg,#B8A6FF,#7FE3FF);-webkit-background-clip:text;background-clip:text;color:transparent}
+.s1 li{border-color:rgba(255,255,255,.1);color:#6E7196}.s1 li.on{color:#fff}.s1 li.on p{color:#C3C6E6}
+.s1 li.on b{background:linear-gradient(90deg,#B8A6FF,#7FE3FF);-webkit-background-clip:text;background-clip:text;color:transparent}
+.s1 .slab{--face:rgba(255,255,255,.07);--art:rgba(255,255,255,.32);--left:rgba(150,160,255,.07);--right:rgba(150,160,255,.04);--accent:rgba(255,255,255,.4);--link:#8F86FF}
+.s1 .slab .face{stroke:rgba(255,255,255,.28);stroke-width:1.6}.s1 .slab .body path{stroke:rgba(255,255,255,.14);stroke-width:1}
+.s1 .slab.on{--face:url(#glassOn);--art:#fff;--left:rgba(120,110,255,.35);--right:rgba(90,200,255,.25);--accent:#FFD166;--link:#9BE8FF;filter:drop-shadow(0 0 28px rgba(140,120,255,.65))}
+.s1 .glow{position:absolute;right:220px;top:240px;width:520px;height:520px;border-radius:50%;background:radial-gradient(closest-side,rgba(120,100,255,.35),transparent);filter:blur(30px)}
+
+/* 2 · porcelain */
+.s2{background:#F3EFE8;color:#2A2520}
+.s2 .nav .cta{background:#2A2520;color:#fff}.s2 nav{color:#6E655B}.s2 .eyebrow{color:#C0532A}
+.s2 h1{font-family:"Iowan Old Style",Palatino,Georgia,serif;font-weight:500;letter-spacing:-.02em}
+.s2 h1 span{font-style:italic;color:#C0532A}
+.s2 li{border-color:rgba(42,37,32,.12);color:#A29788}.s2 li.on{color:#2A2520}.s2 li.on p{color:#6E655B}
+.s2 .slab{--face:#FBF9F5;--art:#CFC6BA;--left:#E9E3DA;--right:#DDD5CA;--accent:#CFC6BA;--link:#C0532A}
+.s2 .slab .face{stroke:rgba(42,37,32,.08);stroke-width:1}
+.s2 .slab.on{--face:#FFFFFF;--art:#2A2520;--left:#F2C9B5;--right:#E7A98D;--accent:#E4572E;--link:#E4572E;filter:drop-shadow(0 26px 30px rgba(120,70,40,.25))}
+.s2 #iso{filter:drop-shadow(0 30px 40px rgba(80,60,40,.18))}
+
+/* 3 · blueprint */
+.s3{background:#08172F;color:#DDEBFF;background-image:linear-gradient(rgba(90,150,230,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(90,150,230,.09) 1px,transparent 1px);background-size:32px 32px}
+.s3 .nav .cta{background:#7FE3FF;color:#08172F}.s3 nav,.s3 .nav b{font-family:ui-monospace,Menlo,monospace}.s3 nav{color:#7E9CC7}
+.s3 .eyebrow,.s3 li b,.s3 .tag{font-family:ui-monospace,Menlo,monospace}.s3 .eyebrow{color:#7FE3FF}
+.s3 h1 span{color:#7FE3FF}
+.s3 li{border-color:rgba(127,227,255,.18);border-top-style:dashed;color:#56739C}.s3 li:last-child{border-bottom-style:dashed}.s3 li.on{color:#fff}.s3 li.on p{color:#A9C3E6}
+.s3 li b{font-size:18px;font-weight:500}
+.s3 .slab{--face:rgba(8,23,47,.85);--art:#3D6FB0;--left:rgba(8,23,47,.85);--right:rgba(8,23,47,.85);--accent:#3D6FB0;--link:#7FE3FF}
+.s3 .slab .face{stroke:#3D6FB0;stroke-width:1.6}.s3 .slab .body path{stroke:#3D6FB0;stroke-width:1.4}
+.s3 .slab.on{--face:rgba(127,227,255,.1);--art:#7FE3FF;--left:rgba(127,227,255,.14);--right:rgba(127,227,255,.07);--accent:#FFFFFF;filter:drop-shadow(0 0 12px rgba(127,227,255,.8))}
+.s3 .slab.on .face,.s3 .slab.on .body path{stroke:#7FE3FF}
+
+/* 4 · bold colour */
+.s4{background:#FFF3DF;color:#111}
+.s4 .nav .cta{background:#111;color:#fff;box-shadow:3px 3px 0 #FF5A36}.s4 nav{color:#333}.s4 .eyebrow{color:#111;font-weight:600}
+.s4 h1{font-weight:600;font-size:68px}
+.s4 h1 span{background:#FFC52E;padding:0 10px;border-radius:12px;box-shadow:4px 4px 0 #111}
+.s4 li{border-color:#111;border-width:2px;color:#555}.s4 li.on{color:#111}.s4 li.on b::before{content:"";display:inline-block;width:14px;height:14px;border:2px solid #111;background:#3A7BFF;margin-right:10px;vertical-align:-1px}
+.s4 .slab{--art:#111;--accent:#fff;--link:#111}
+.s4 .slab .face,.s4 .slab .body path{stroke:#111;stroke-width:2.6;stroke-linejoin:round}
+.s4 [data-id=slate]{--face:#FF5A36;--left:#C8391C;--right:#A62C12}
+.s4 [data-id=auth]{--face:#FFC52E;--left:#D49A0A;--right:#B07F05}
+.s4 [data-id=functions]{--face:#3A7BFF;--left:#1F55C8;--right:#1844A3}
+.s4 [data-id=data]{--face:#19B37A;--left:#0E8458;--right:#0B6A47}
+.s4 [data-id=storage]{--face:#A05CFF;--left:#7438D1;--right:#5D2BAA}
+.s4 [data-id=ai]{--face:#FF7EB6;--left:#D9558F;--right:#B74476}
+.s4 .slab:not(.on){opacity:.92}
+.s4 .slab.on{filter:drop-shadow(8px 10px 0 #111)}
+
+/* 5 · spectrum dark */
+.s5{background:#030304;color:#fff}
+.s5 .aur{position:absolute;inset:0;background:radial-gradient(30% 30% at 70% 30%,rgba(125,244,255,.16),transparent 70%),radial-gradient(30% 30% at 82% 70%,rgba(255,70,70,.14),transparent 70%),radial-gradient(26% 26% at 60% 62%,rgba(255,253,153,.08),transparent 70%)}
+.s5 .nav .cta{background:#E42527;color:#fff}.s5 nav{color:#8B8B93}.s5 .eyebrow{color:#9A9AA2}
+.s5 h1 span{background:linear-gradient(90deg,#7DF4FF,#FFFD99,#FF4646);-webkit-background-clip:text;background-clip:text;color:transparent}
+.s5 li{border-color:#1E1E22;color:#5E5E66}.s5 li.on{color:#fff}.s5 li.on p{color:#B5B5BC}
+.s5 li.on{border-image:linear-gradient(90deg,#7DF4FF,#FFFD99,#FF4646) 1;border-top-width:1px}
+.s5 .slab{--face:#121216;--art:#34343C;--left:#0B0B0E;--right:#08080A;--accent:#34343C;--link:#FF4646}
+.s5 .slab .face{stroke:#26262C;stroke-width:1.2}
+.s5 .slab.on{--face:#17171C;--art:#F2F2F2;--left:#101014;--right:#0C0C10;--accent:#FF4646;filter:drop-shadow(0 0 22px rgba(125,244,255,.25))}
+.s5 .slab.on .face{stroke:url(#spec);stroke-width:2.4}
+</style></head>
+<body>
+<div class="glow"></div><div class="aur"></div>
+<header class="nav"><b>Catalyst<em>Slate</em></b><nav><span>Product</span><span>Frameworks</span><span>Pricing</span><span>Docs</span></nav><span class="cta">Start free</span></header>
+<div class="grid">
+  <div>
+    <p class="eyebrow">Catalyst Slate · frontend hosting</p>
+    <h1>The backend is<br><span>one layer down.</span></h1>
+    <ol id="layers"></ol>
+  </div>
+  <svg id="iso" viewBox="-290 -40 580 880"></svg>
+</div>
+<p class="tag" id="tag"></p>
+<script src="../elyx/stack.js"></script>
+<script>
+const s = new URLSearchParams(location.search).get('s') || '1';
+document.body.className = 's' + s;
+const names = { 1: 'Frosted glass', 2: 'Porcelain', 3: 'Blueprint', 4: 'Bold colour', 5: 'Spectrum dark' };
+document.getElementById('tag').textContent = s + ' · ' + names[s];
+const info = [['Slate', 'Your frontend. Static, server-rendered, or both, built from your repo and served over a CDN.'], ['Authentication', 'Sign-up, sign-in, and user management for the people using your app.'], ['Functions', 'Serverless code for APIs and logic. The first 25,000 GB-seconds each month are free.'], ['Data Store', 'A relational database, with NoSQL and Cache beside it when tables are the wrong shape.'], ['Stratus', 'Object storage for uploads, images, and documents. The first 5 GB are free.'], ['Zia and QuickML', 'Text analytics, OCR, predictions, and hosted language models, called from the same project.']];
+const ACTIVE = 2;
+document.getElementById('layers').innerHTML = info.map(([t, d], i) => `<li class="${i === ACTIVE ? 'on' : ''}"><b>${t}</b><p>${d}</p></li>`).join('');
+const K = window.SlateStack, svg = document.getElementById('iso');
+svg.innerHTML = `<defs><linearGradient id="glassOn" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#8F7CFF" stop-opacity=".75"/><stop offset="1" stop-color="#5CD6FF" stop-opacity=".55"/></linearGradient>
+  <linearGradient id="spec" x1="0" x2="1"><stop offset="0" stop-color="#7DF4FF"/><stop offset=".5" stop-color="#FFFD99"/><stop offset="1" stop-color="#FF4646"/></linearGradient></defs>` +
+  [...K.order.keys()].reverse().map((i) => K.slab(K.order[i], i, K.live, 0)).join('');
+const g = K.order.map((id) => svg.querySelector(`[data-id="${id}"]`));
+const gaps = [0, 1, 2, 3, 4].map((k) => 48 + (k + 1 === ACTIVE ? 172 : 0));
+let y = 0; const total = gaps.reduce((a, b) => a + b, 0), y0 = (800 - total - K.S - K.T) / 2;
+g.forEach((el, i) => {
+  if (i) y += gaps[i - 1];
+  el.setAttribute('transform', `translate(0 ${(y0 + y).toFixed(2)})`);
+  el.classList.toggle('on', i === ACTIVE);
+  if (i) el.querySelectorAll('line').forEach((l) => l.setAttribute('y2', +l.getAttribute('y1') - Math.max(0, gaps[i - 1] - K.T)));
+});
+</script>
+</body></html>
