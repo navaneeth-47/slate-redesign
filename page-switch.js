@@ -1,5 +1,5 @@
 /* Page version switcher (testing tool). Shared by all three versions of the page:
-   1 · dark (site/), 2 · porcelain (porcelain/), 3 · elyx (elyx/), 4 · glass (glass/), 5 · orbit (orbit/), 6 · layers (layers/).
+   1 · dark (site/), 2 · porcelain (porcelain/), 3 · elyx (elyx/), 4 · glass (glass/), 5 · orbit (orbit/), 6 · layers (layers/), 7 · ai (ai/), 8 · ai light (ai-light/).
    Every new version of the page gets an entry in PAGES below.
    Include with <script src="../page-switch.js" data-top="84"></script>; data-top sets the
    distance from the top of the window, so it can sit under other floating bars. */
@@ -14,6 +14,8 @@
     { dir: 'glass', name: 'glass', title: 'v4 · hero only: a store goes live, then callouts show the backend behind each part' },
     { dir: 'orbit', name: 'orbit', title: 'v5 · hero only: any source, any framework, into one Slate console' },
     { dir: 'layers', name: 'layers', title: 'v6 · hero only: the backend is one layer down, as a lit 3D stack' },
+    { dir: 'ai', name: 'ai', title: 'v7 · hero only: the AI-native cloud, with a services rail' },
+    { dir: 'ai-light', name: 'ai light', title: 'v8 · v7 in light mode, the page tinting toward each service' },
   ];
   const cur = PAGES.findIndex((p) => location.pathname.includes('/' + p.dir + '/'));
 

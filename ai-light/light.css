@@ -1,0 +1,163 @@
+/* v8 (ai-light/) · v7 in light mode. Layout and script are v7's (../ai/); this file repaints it.
+   --tint ("r g b") is set by the script and eases toward the centred service, so every accent
+   on the page shifts colour a little with each one. */
+:root{--tint:92 133 250;--ink:#0B1220;--mute:#5B6578;--paper:#F7F9FC}
+html,body{background:#E9EEF5}
+body{color:var(--ink)}
+:focus-visible{outline-color:rgb(var(--tint))}
+
+.frame{background:var(--paper);box-shadow:0 0 0 1px rgba(20,32,64,.06),0 0 0 10px rgba(255,255,255,.6),0 40px 120px -50px rgba(20,32,64,.35)}
+.frame::after{background:radial-gradient(600px circle at var(--cx) var(--cy),rgb(var(--tint) / .05),transparent 60%);
+  box-shadow:inset 0 0 0 1px rgba(20,32,64,calc(.05 + var(--hit) * .05)),inset 0 0 calc(var(--hit) * 40px) rgb(var(--tint) / calc(var(--hit) * .08))}
+.grain{opacity:.045;mix-blend-mode:multiply}
+
+/* nav */
+.nav{background:rgba(255,255,255,.68);box-shadow:inset 0 0 0 1px rgba(20,32,64,calc(.07 + var(--hit) * .08)),0 10px 30px -18px rgba(20,32,64,.3),0 0 calc(var(--hit) * 26px) rgb(var(--tint) / calc(var(--hit) * .14))}
+.brand img{filter:invert(1) hue-rotate(180deg)}
+.nav nav{color:#566176}
+.nav nav a:hover,.nav nav a.on{color:var(--ink)}
+.nav nav a::before{background:rgba(20,32,64,.05)}
+.nav nav a.on::after{background:radial-gradient(closest-side,rgb(var(--tint) / .55),transparent)}
+.ghost{background:rgba(20,32,64,.04);box-shadow:inset 0 0 0 1px rgba(20,32,64,.08)}
+.ghost:hover{background:rgba(20,32,64,.07)}
+.solid{background:var(--ink);color:#fff;box-shadow:0 10px 26px -10px rgb(var(--tint) / .7)}
+.solid:hover{box-shadow:0 14px 32px -10px rgb(var(--tint) / .85)}
+.solid::after{background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent)}
+
+/* copy */
+.eyebrow{color:color-mix(in srgb,#3A4660,rgb(var(--tint)) 60%);background:rgb(var(--tint) / .06);box-shadow:inset 0 0 0 1px rgb(var(--tint) / .16)}
+.eyebrow::before{background:rgb(var(--tint));box-shadow:0 0 10px rgb(var(--tint) / .7)}
+h1 span{background:linear-gradient(100deg,#0B1220 0%,#24314F 55%,color-mix(in srgb,#24314F,rgb(var(--tint)) 55%) 120%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--mute)}
+
+/* rail */
+.item{color:#5B6578;background:radial-gradient(70% 70% at 50% 30%,rgba(255,255,255,.92),rgba(240,244,250,.8));
+  box-shadow:inset 0 0 0 1px rgba(20,32,64,.07),0 14px 30px -18px rgba(20,32,64,.3)}
+.item:hover{color:var(--ink);box-shadow:inset 0 0 0 1px rgba(20,32,64,.14),0 14px 30px -18px rgba(20,32,64,.3)}
+.item:not(.on){box-shadow:inset 0 0 0 1px rgba(20,32,64,calc(.07 + var(--hit) * .1)),0 0 calc(var(--hit) * 30px) rgb(var(--tint) / calc(var(--hit) * .22)),0 14px 30px -18px rgba(20,32,64,.3)}
+.item:not(.on) .ic{color:color-mix(in srgb,#5B6578,rgb(var(--tint)) calc(var(--hit) * 70%))}
+.item.on{color:rgb(var(--tint));background:radial-gradient(60% 60% at 50% 40%,#fff,rgba(246,249,253,.95));
+  box-shadow:inset 0 0 0 1px rgb(var(--tint) / .16),0 0 50px -10px rgb(var(--tint) / .24),0 24px 50px -24px rgba(20,32,64,.3)}
+.item.on::before{background:conic-gradient(from var(--spin,0deg),transparent 0 62%,rgb(var(--tint) / .7) 78%,transparent 92%) border-box}
+.item .tag{color:#7A8396}
+.item.on .tag{color:var(--ink)}
+.item.landed::after{box-shadow:0 0 0 1px rgb(var(--tint) / .35),0 0 24px rgb(var(--tint) / .22)}
+/* the star turns from white light into the service colour */
+.item.star svg path{fill:rgb(var(--tint))}
+.item.star svg{filter:drop-shadow(0 0 10px rgb(var(--tint) / .4)) drop-shadow(0 0 24px rgb(var(--tint) / .16))}
+.item.star:not(.on) svg{filter:drop-shadow(0 0 6px rgb(var(--tint) / .35))}
+.item.star .tag{color:var(--ink)}
+.link{background:linear-gradient(90deg,rgb(var(--tint) / .55),rgb(var(--tint) / 0))}
+.link i{background:rgb(var(--tint));box-shadow:0 0 10px rgb(var(--tint) / .7)}
+
+/* counter and arrows */
+.arw{color:#5B6578;background:rgba(255,255,255,.7);box-shadow:inset 0 0 0 1px rgba(20,32,64,.1)}
+.arw:hover{background:#fff;color:var(--ink)}
+.count{color:#97A0B1}
+.count b{color:var(--ink)}
+.track{background:rgba(20,32,64,.1)}
+.track i{background:linear-gradient(90deg,rgb(var(--tint) / .6),rgb(var(--tint)))}
+.hint{color:#9AA3B2}
+
+/* ---------- v8 motion and micro-interactions ---------- */
+/* icons: one weight, and they draw themselves in on landing */
+.item svg{stroke-width:1.5}
+.item.landed:not(.star) .ic svg *{stroke-dasharray:1;animation:draw 1.1s var(--out) both}
+.item.landed:not(.star) .ic svg *:nth-child(2){animation-delay:.12s}
+.item.landed:not(.star) .ic svg *:nth-child(3){animation-delay:.24s}
+@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+.item.landed .ic{animation:none}
+/* the centre breathes very slightly; neighbours lift on hover and show their name */
+.item.on .ic{animation:breathe 4.8s ease-in-out infinite}
+@keyframes breathe{50%{scale:1.04}}
+.item:not(.on){transition:box-shadow .5s,color .5s,translate .45s var(--out)}
+.item:not(.on):hover{translate:0 -5px}
+.item .tag{transform:translate(-50%,4px);transition:opacity .35s,transform .45s var(--out)}
+.item:hover .tag,.item.on .tag{transform:translate(-50%,0)}
+.item:focus-visible{outline-offset:6px;border-radius:50%}
+/* a faint orbit around the selected circle, with one dot travelling on it */
+.orbit{position:absolute;left:50%;top:50%;width:calc(var(--sz) * 2.2);height:calc(var(--sz) * 2.2);margin:calc(var(--sz) * -1.1) 0 0 calc(var(--sz) * -1.1);
+  border-radius:50%;border:1px dashed rgba(20,32,64,.08);pointer-events:none;animation:orbit 26s linear infinite}
+.orbit i{position:absolute;left:50%;top:-3px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:rgb(var(--tint));box-shadow:0 0 8px rgb(var(--tint) / .6)}
+@keyframes orbit{to{rotate:360deg}}
+/* copy: a few pixels of depth against the pointer; the eyebrow dot pulses */
+.hero{--px:0px;--py:0px}
+.eyebrow,#title,.sub{translate:var(--px) var(--py);transition:translate .9s var(--out)}
+.eyebrow::before{animation:dot 2.6s ease-in-out infinite}
+@keyframes dot{50%{box-shadow:0 0 0 5px rgb(var(--tint) / 0),0 0 10px rgb(var(--tint) / .4);opacity:.6}}
+/* counter: the new number rolls up into place */
+#idx{display:inline-block;overflow:hidden;height:1em;vertical-align:-1px}
+#idx span{display:inline-block;animation:roll .5s var(--out)}
+@keyframes roll{from{transform:translateY(100%);opacity:0}}
+/* CTA: the arrow nudges forward */
+.solid{gap:8px}
+.solid .go{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;transition:transform .4s var(--out)}
+.solid:hover .go{transform:translateX(3px)}
+/* arrows: a ring fills in on hover */
+.arw{position:relative}
+.arw::after{content:"";position:absolute;inset:-1px;border-radius:50%;box-shadow:inset 0 0 0 1px rgb(var(--tint) / .5);opacity:0;transform:scale(.8);transition:opacity .3s,transform .45s var(--out)}
+.arw:hover::after{opacity:1;transform:none}
+/* hint keys */
+.hint kbd{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 4px;margin:0 1px;border-radius:5px;font:500 11px/1 ui-monospace,Menlo,monospace;
+  color:#6B7486;background:#fff;box-shadow:inset 0 0 0 1px rgba(20,32,64,.12),0 1px 0 rgba(20,32,64,.12)}
+.hint{text-transform:none;letter-spacing:.02em;font-size:12px}
+@media (max-width:640px){.orbit{display:none}}
+@media (prefers-reduced-motion:reduce){.item.landed .ic svg *,.item.on .ic,.orbit,.eyebrow::before,#idx span{animation:none}.eyebrow,#title,.sub{translate:none}}
+/* selection pop: the circle swells a touch and settles as it lands */
+.item.landed{animation:pop .6s cubic-bezier(.34,1.56,.64,1)}
+@keyframes pop{0%{scale:.97}45%{scale:1.035}100%{scale:1}}
+@media (prefers-reduced-motion:reduce){.item.landed{animation:none}}
+/* autoplay control: pause or play, with a ring that fills over the 1.5 s gap */
+.play{position:absolute;left:calc(100% + 20px);top:0}
+.play .ring{position:absolute;inset:0;width:100%;height:100%;rotate:-90deg;fill:none;stroke:rgb(var(--tint) / .7);stroke-width:1.5;stroke-dasharray:1;stroke-dashoffset:1}
+.play.tick:not(.paused) .ring{animation:fill var(--gap,2.6s) linear forwards}
+@keyframes fill{to{stroke-dashoffset:0}}
+.play .ico-play{display:none;fill:currentColor;stroke:none}
+.play.paused .ico-pause{display:none}
+.play.paused .ico-play{display:block}
+.play:hover .ring{stroke:rgb(var(--tint))}
+@media (prefers-reduced-motion:reduce){.play .ring{display:none}}
+
+/* ---------- proof strip: one line showing the centred service at work ---------- */
+.proof{display:inline-flex;align-items:center;gap:10px;height:44px;margin-top:18px;padding:0 16px 0 14px;border-radius:999px;max-width:min(680px,92vw);
+  background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  box-shadow:inset 0 0 0 1px rgba(20,32,64,.07),0 10px 28px -18px rgba(20,32,64,.35);
+  font:500 13px/1 ui-monospace,SFMono-Regular,Menlo,monospace;color:#3A4660;white-space:nowrap;overflow:hidden;
+  opacity:0;translate:var(--px) calc(var(--py) + 6px);filter:blur(4px);transition:opacity .45s var(--out),translate .6s var(--out),filter .5s var(--out)}
+.js .hero>.proof{animation:none}
+.proof.in{opacity:1;translate:var(--px) var(--py);filter:none}
+.proof [data-at]{opacity:0;transform:translateY(4px);transition:opacity .35s var(--out),transform .45s var(--out)}
+.proof [data-at].on{opacity:1;transform:none}
+.proof .ty{color:#0B1220}
+.proof .ar{color:#A3ABBA;font-family:Puvi,system-ui,sans-serif}
+.proof .mut{color:#6B7486}
+.proof .chip{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px;border-radius:999px;font:600 12px/1 Puvi,system-ui,sans-serif;letter-spacing:.01em}
+.proof .chip.ok{color:color-mix(in srgb,#14794A,rgb(var(--tint)) 25%);background:color-mix(in srgb,#E6F6EE,rgb(var(--tint) / .12) 40%)}
+.proof .chip.ok::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.proof .chip.on{animation:chipPop .5s cubic-bezier(.34,1.56,.64,1)}
+@keyframes chipPop{from{transform:scale(.85)}}
+.proof .bar{width:84px;height:4px;border-radius:2px;background:rgba(20,32,64,.1);overflow:hidden}
+.proof .bar i{display:block;height:100%;width:0;border-radius:2px;background:rgb(var(--tint));transition:width .8s cubic-bezier(.4,0,.2,1)}
+.proof .bar.on i{width:var(--to)}
+.proof .rows{display:inline-flex;gap:3px}
+.proof .rows i{width:14px;height:10px;border-radius:2.5px;background:rgb(var(--tint) / .25);opacity:0;transform:translateY(4px);transition:opacity .3s,transform .4s var(--out)}
+.proof .rows.on i{opacity:1;transform:none}
+.proof .rows.on i:nth-child(2){transition-delay:.1s}.proof .rows.on i:nth-child(3){transition-delay:.2s}
+.proof .av{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;font:600 11px/1 Puvi,system-ui,sans-serif;color:#fff;background:rgb(var(--tint))}
+.proof .pulse{width:8px;height:8px;border-radius:50%;background:#1FA463;box-shadow:0 0 0 0 rgba(31,164,99,.5)}
+.proof .pulse.on{animation:live 1.6s ease-out infinite}
+@keyframes live{to{box-shadow:0 0 0 8px rgba(31,164,99,0)}}
+/* the agent prompt: a wider, input-like strip with a caret */
+.proof.ask-mode{height:48px;padding-left:12px;font-size:13.5px}
+.proof .ask{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:9px;color:#fff;font-size:13px;background:linear-gradient(135deg,rgb(var(--tint)),color-mix(in srgb,rgb(var(--tint)),#0B1220 25%))}
+.proof .caret{width:1.5px;height:16px;margin-left:-8px;background:rgb(var(--tint));animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+/* services the prompt calls for: a tinted ring and a small lift */
+.item.called:not(.on){translate:0 -6px;color:rgb(var(--tint));box-shadow:inset 0 0 0 1.5px rgb(var(--tint) / .45),0 0 26px -4px rgb(var(--tint) / .35),0 14px 30px -18px rgba(20,32,64,.3)}
+.item.called:not(.on) .tag{opacity:1;transform:translate(-50%,0);color:var(--ink)}
+.item.called:not(.on) .ic{color:rgb(var(--tint))}
+@media (max-width:640px){.proof{font-size:11.5px;gap:7px}.proof .bar{width:48px}}
+@media (prefers-reduced-motion:reduce){.proof .caret,.proof .pulse.on,.proof .chip.on{animation:none}}
+/* room for the proof strip above the rail: a little less top space and a slightly smaller headline */
+.hero{padding-top:clamp(118px,15.5vh,176px)}
+h1{font-size:clamp(40px,5vw,78px);margin:16px 0 14px}
